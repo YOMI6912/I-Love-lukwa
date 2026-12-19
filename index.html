@@ -14,11 +14,15 @@
 @media(min-width:831px) and (max-width:1050px){header{height:auto;gap:5px;flex-wrap:wrap;padding:8px}header button{font-size:12px;gap:3px}header .brand span{font-size:15px}header .brand svg{display:none}header #sync{min-width:95px}main{height:calc(100dvh - 125px)}#sheet{width:min(96%,calc((100dvh - 255px)*.707))}}
 @media print{#printout{display:block!important}body>article{display:none!important}#printout section{break-inside:avoid}#printout .printrow{gap:8px}}
 #panel:has(#swatch){width:min(860px,97vw);padding:18px;max-height:95dvh}#themes{color:#a42952;background:#ffe6ed}.both{display:grid;grid-template-columns:1fr 1fr;gap:12px}.both>div{border:1px solid #e1ddec;border-radius:13px;padding:12px}.both select{margin-top:8px}.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.chips label{display:flex;gap:6px;align-items:center;font-size:12px;cursor:pointer}.chips input{width:33px;height:30px;padding:1px 3px;border-radius:6px;flex:none;cursor:pointer}.look{position:sticky;top:-18px;z-index:1;background:white;padding-top:5px}#swatch{width:100%;display:block}#themeMsg{color:#7946af}#panel:has(#swatch) button{padding:7px 10px}#sets{min-width:152px}#themeName{min-width:140px}@media(max-width:720px){.both{grid-template-columns:1fr}#menu{grid-template-columns:repeat(3,1fr)}#menu #themes{grid-column:span 3;grid-row:1}#menu button{font-size:12px}#panel:has(#swatch){padding:11px}.look{top:-11px}}
+#menu #gotools{color:#5136a2;background:#eeeafe;font-weight:bold}#menu #gotools.sel,.ltabs button[aria-pressed=true]{background:#5437ac;color:white}.lp.side>small{display:block;margin-top:14px}#menu button{border-radius:10px}#menu button.sel{color:white;background:#573cac}#menu #gotools.sel{background:#5234a7}#lab{max-width:1150px;margin:auto;padding:24px 20px 80px}#lab h1{margin:5px 0;overflow-wrap:anywhere;font-size:25px}.lh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px;border-radius:22px;padding:24px;background:linear-gradient(115deg,#222746,#493689 72%,#8c4889);color:white}.lh #labLoad{color:#442c77;background:white}.lh small{color:#ffcada;letter-spacing:1px}.ltabs,.lgrid{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(4,1fr)}.ltabs button,.lp{border:1px solid #e1ddef;border-radius:16px;background:white;box-shadow:0 5px 15px #29234e08;min-width:0}.ltabs button{display:block;text-align:left;padding:14px}.ltabs span{float:right;font-size:13px;opacity:.65}.ltabs strong{font-size:16px}.ltabs small,.piece small{display:block;font-weight:400}.ltabs button[aria-pressed=true] small{color:#eeeaff}.lgrid{grid-template-columns:2fr 1fr;align-items:start}.lp{padding:20px}.lp h2{font-size:18px;margin:0 0 10px}.lp p,.lp small{color:#675f79}.lp select,.lp .full{margin:8px 0;width:100%}.piece{display:flex;gap:10px;padding:13px 4px;align-items:center;border-top:1px solid #edeaf5;cursor:pointer}.piece span{flex:1;overflow-wrap:anywhere}.piece b{color:#6241ad;white-space:nowrap}.piece:hover{background:#f8f7ff}.drop{width:100%;padding:24px;border:2px dashed #b1a0de;color:#55369f;background:#f8f7ff}.lp.side{position:sticky;top:12px}#receipt{color:#107358;font-weight:bold;margin:10px 0}#menu button.sel{box-shadow:inset 0 -3px #8752cc}button:focus-visible{outline:3px solid #a774f0}
+@media(max-width:820px){.lgrid{grid-template-columns:1fr}.ltabs{grid-template-columns:1fr 1fr;gap:7px}#lab,.lp{padding:12px}.ltabs span{display:none}.ltabs button{padding:10px}.lp.side{position:static}#menu #gotools{grid-column:span 2;grid-row:1}#menu #themes{grid-column:auto;grid-row:1}}
+#home .qbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.qbar button{display:block;text-align:left;color:#655c7c;font-size:13px;font-weight:400;padding:12px 15px;border-radius:15px;background:#fff}.qbar b{display:block;color:#51338e;font-size:16px;margin-bottom:2px}.qbar button:hover{background:#f3eefe;border-color:#ac91ec}.qbar button:nth-child(2) b{color:#0c7369}.qbar button:nth-child(3) b{color:#ad3965}.qbar button:nth-child(4) b{color:#2e5ca3}#menu #gotools.sel{background:#4d328b!important;color:white!important}#lab .lp .piece button{flex:none}#lab select{min-width:0;max-width:100%}
+@media(max-width:720px){#home .qbar{grid-template-columns:1fr 1fr;gap:7px}.qbar button{padding:10px}.lh{padding:15px}.ltabs small{font-size:11px}.lp .piece button{padding:5px}.lh>div{min-width:0}.piece span{min-width:0}}
 </style>
 <article>
 <header><b class="brand row" id="brand" title="กลับไปหน้าภาพรวม"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffacc2"/><path d="M18 28L7 17C0 7 13 3 18 11C23 3 36 7 29 17Z" fill="#542544"/></svg><span>I Love <i>lukwa</i></span></b><select id="books" aria-label="เลือกเล่ม"></select><button id="library" data-icon="book">จัดการเล่ม</button>
 <span id="sync" class="grow" role="status">กำลังเปิดงาน…</span><button id="recover" data-icon="undo">กู้คืน</button><button id="check" data-icon="check">ตรวจงาน</button><button class="primary" id="export" data-icon="download">ส่งออก</button></header>
-<div id="menu"><button id="gohome">ภาพรวม</button><button id="gotodo">เช็กลิสต์</button><button id="goedit">แก้ไขเอกสาร</button><button id="openFiles">นำเข้าไฟล์</button><button id="themes">หัว–ท้าย / สี</button><button id="find">ค้นหาและแทนที่</button><button id="organize">จัดระเบียบทั้งเล่ม</button></div><section id="home"></section><main id="editor" hidden><nav><div class="block"><div class="spread"><h2>หน้าในเล่ม</h2><b class="tag" id="count"></b></div><button class="primary full" id="add" data-icon="plus">เพิ่มหน้า</button><small>ลากเพื่อเรียงหน้า · ติ๊กเพื่อส่งออก</small></div>
+<div id="menu"><button id="gohome">ภาพรวม</button><button id="gotodo">เช็กลิสต์</button><button id="goedit">แก้ไขเอกสาร</button><button id="gotools">แยก · บีบอัด · รวมเล่ม</button><button id="openFiles">นำเข้าไฟล์</button><button id="themes">หัว–ท้าย / สี</button><button id="find">ค้นหาและแทนที่</button><button id="organize">จัดระเบียบทั้งเล่ม</button></div><section id="lab" hidden></section><section id="home"></section><main id="editor" hidden><nav><div class="block"><div class="spread"><h2>หน้าในเล่ม</h2><b class="tag" id="count"></b></div><button class="primary full" id="add" data-icon="plus">เพิ่มหน้า</button><small>ลากเพื่อเรียงหน้า · ติ๊กเพื่อส่งออก</small></div>
 <div id="list"></div><div class="block"><div class="spread"><label><input id="all" type="checkbox"> เลือกทั้งหมด</label><small id="picked"></small></div><div class="pair"><button id="up">↑ ขึ้น</button><button id="down">↓ ลง</button></div><button id="transfer" class="full">ย้าย / คัดลอกข้ามเล่ม</button></div></nav>
 <section id="stage"><div class="bar spread"><div class="row"><button id="prev" aria-label="ก่อนหน้า">‹</button><select id="jump" aria-label="ไปยังหน้า"></select><button id="next" aria-label="ถัดไป">›</button></div><div class="row"><button id="dup" title="ทำสำเนาหน้า" data-icon="copy">สำเนา</button><button id="remove" class="danger" title="ลบหน้า" aria-label="ลบหน้า" data-icon="trash"></button><button id="large" title="ย่อหรือขยายตัวอย่าง" data-icon="zoom" aria-label="ย่อหรือขยาย"></button></div></div>
 <div class="paper"><canvas id="sheet" width="1190" height="1684" tabindex="0" aria-label="ตัวอย่างกระดาษ A4"></canvas></div>
@@ -85,20 +89,26 @@ function captionPlan(pg){
  }
  let lines=wrap(413),wide=!!pg.compact||lines.length>=4||(lines.length>1&&width(lines.at(-1))<65);
  if(wide)lines=wrap(474);
- const n=lines.length,force=!!pg.compact;
- const reserve=force||text.length>400?9:Math.max(text.length>300?7:0,Math.min(9,n+1));
+ const force=!!pg.compact,dense=force||lines.length>=8||text.length>400;
+ if(dense){wide=true;lines=wrap(504)}
+ const n=lines.length;
+ if(dense){
+ // A4: 80.5 pt top, two 264 pt rows around unchanged 256.68 pt photos and a 1 pt spacer.
+ return {text,pt,step:15,font,lines,fits:n<=10,before:2,gap:17.45,lift:24.4,wide,dense,base:609.5,photoTop:84.16,pitch:265}
+ }
+ const reserve=Math.max(text.length>300?7:0,Math.min(8,n+1));
  const before=reserve<=4?14:reserve===5?6:2;
- const step=reserve<=7?18:reserve===8?16.5:15;
+ const step=reserve<=7?18:16.5;
  const extra=Math.max(0,reserve*step+before-95);
  const gap=Math.min(extra,17),lift=Math.min(Math.max(extra-gap,0),21);
- return {text,pt,step,font,lines,fits:n<=9,before,gap,lift,wide,base:668.85-gap-lift}
+ return {text,pt,step,font,lines,fits:true,before,gap,lift,wide,base:668.85-gap-lift,photoTop:111-lift,pitch:291-gap}
 }
 function paintCap(g,plan){
  if(!plan.text)return;
  g.fillStyle='#000';g.textAlign='left';g.textBaseline='alphabetic';g.font=plan.font;
  const base=plan.base+plan.before+plan.step*.77;
- g.fillText('-',plan.wide?43:87.5,base);
- plan.lines.forEach((s,i)=>g.fillText(s,plan.wide?61:105.5,base+i*plan.step))
+ g.fillText('-',plan.dense?19:plan.wide?43:87.5,base);
+ plan.lines.slice(0,10).forEach((s,i)=>g.fillText(s,plan.dense?37:plan.wide?61:105.5,base+i*plan.step))
 }
 const tab=Array.from({length:256},(_,n)=>{for(let j=0;j<8;j++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n});
 function zip(files){
@@ -138,7 +148,8 @@ async function applyState(s,files){
  for(let k of settings)$(k).value=s.options[k];$('digitThai').checked=s.digits;
  plan=s.plan||blankPlan();pages=next;at=s.at;$('captionFont').onchange();show()
 }
-function makeWord(pages,toc){
+function makeWord(pages,toc,parts=false){
+ if(pages.some(p=>!captionPlan(p).fits))throw Error('พบคำบรรยายยาวเกินพื้นที่ กรุณาตรวจงานก่อนส่งออก');
  let f=Object.fromEntries(Object.entries(pack.files).map(([k,v])=>[k,bytes(v)])),dn='word/document.xml',rn='word/_rels/document.xml.rels',xml=dec.decode(f[dn]),rels=dec.decode(f[rn]);
 
  const theme=currentTheme();exportDesign(f,theme);
@@ -163,13 +174,15 @@ function makeWord(pages,toc){
 
  if($('captionFont').value==='psk')item=item.replaceAll('TH SarabunIT๙','TH SarabunPSK');
  const plan=captionPlan(pg),text=plan.text;
- if(text){
+ if(text||plan.dense){
 
  item=item.replace('w:val="369"','w:val="'+Math.round(369-plan.gap*20)+'"');
  const split=item.indexOf('</w:tbl>')+8;
  let para=item.slice(split).replace('w:before="320"','w:before="'+(plan.before*20)+'"').replace('w:line="360"','w:line="'+Math.round(plan.step*20)+'"').replace(/<w:(szCs|sz) w:val="32"/g,(_,k)=>'<w:'+k+' w:val="'+(plan.pt*2)+'"');
- if(plan.wide)para=para.replace('w:pos="410"','w:pos="-480"').replace('w:left="410" w:right="-460"','w:left="-480" w:right="-820"');
- item=item.slice(0,split)+para.replace('พิมพ์คำอธิบายภาพที่นี่',()=>esc(text))
+ if(plan.dense)para=para.replace('w:pos="410"','w:pos="-960"').replace('w:left="410" w:right="-460"','w:left="-960" w:right="-1200"');
+ else if(plan.wide)para=para.replace('w:pos="410"','w:pos="-480"').replace('w:left="410" w:right="-460"','w:left="-480" w:right="-820"');
+ item=item.slice(0,split)+para.replace('พิมพ์คำอธิบายภาพที่นี่',()=>esc(text||'พิมพ์คำอธิบายภาพที่นี่'));
+ if(plan.dense)item=item.replaceAll('w:val="5455"','w:val="5280"')
  }
  let idx=0;
  item=item.replace(/<w:sdt><w:sdtPr><w:alias w:val="รูปภาพ [12]"[\s\S]*?<\/w:sdt>/g,chunk=>{
@@ -187,7 +200,7 @@ function makeWord(pages,toc){
  if(idx!==2)throw Error('picture');return item+(k===pages.length?sec:'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:lineRule="exact" w:line="20"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr>'+sec+'</w:pPr></w:p>')}).join('');
  f[ct]=enc.encode(types);
  f[dn]=enc.encode(body+(toc?tocXML(pages):"")+items+'</w:body></w:document>');f[rn]=enc.encode(rels);
-return zip(f)}
+return parts?f:zip(f)}
 async function readWord(file){
  const buf=await file.arrayBuffer(),dv=new DataView(buf),u=i=>dv.getUint16(i,true),v=i=>dv.getUint32(i,true),entries=new Map();
  let end=buf.byteLength-22;while(end>0&&v(end)!==0x06054b50)end--;
@@ -217,7 +230,7 @@ function paintPage(g,pg,j,art,editing=false){let topic=pack.topics[pg.key];
  g.fillStyle=theme.h.colors[6];label(topic.group,custom?283:275.8,22,custom?332:392,24,family('headFont'));g.fillStyle=theme.h.colors[7];label((pg.headings[pg.key]||'').trim()||topic.title,custom?283:275.8,53,custom?350:416,24,family('headFont'));g.fillStyle=theme.h.colors[8];label('เอกสารหมายเลข '+thai(numberOf(pg)),528.3,14,105,16,family('captionFont'));
  g.lineWidth=Number($('stroke').value)||1.5;g.strokeStyle='black';
  const layout=captionPlan(pg),h=256.68,w=409.6,x=(595.276-w)/2;
- for(let i=0;i<2;i++){let y=111-layout.lift+i*(291-layout.gap);if(pg.pics[i].img){g.drawImage(photoCanvas(pg.pics[i]),x,y,w,h)}else if(editing){g.fillStyle='#f3f7fc';g.fillRect(x,y,w,h);g.fillStyle='#5783ad';g.textAlign='center';g.font='15px Tahoma,sans-serif';g.fillText('+  เลือกรูป'+(i?'ล่าง':'บน'),297,y+132)}
+ for(let i=0;i<2;i++){let y=layout.photoTop+i*layout.pitch;if(pg.pics[i].img){g.drawImage(photoCanvas(pg.pics[i]),x,y,w,h)}else if(editing){g.fillStyle='#f3f7fc';g.fillRect(x,y,w,h);g.fillStyle='#5783ad';g.textAlign='center';g.font='15px Tahoma,sans-serif';g.fillText('+  เลือกรูป'+(i?'ล่าง':'บน'),297,y+132)}
  if(editing&&selected===i){g.save();g.strokeStyle='#3887eb';g.lineWidth=2;g.strokeRect(x-4,y-4,w+8,h+8);g.restore()}g.strokeRect(x,y,w,h)}
  paintCap(g,layout);
 }
@@ -398,7 +411,7 @@ function choose(i){
  for(let id of ['zoom','rotate','clear','reset','fit'])$(id).disabled=!p.img;paint(sheet,pages[at],true)
 }
 function refresh(){
- let p=pages[at],a=captionPlan(p);$('capInfo').textContent=a.fits?'จัดพื้นที่อัตโนมัติ · '+thai(a.lines.length)+' บรรทัด':'เกินพื้นที่ กรุณาแบ่งข้อความก่อนส่งออก';$('capInfo').classList.toggle('off',!a.fits);
+ let p=pages[at],a=captionPlan(p);$('capInfo').textContent=a.fits?(a.dense?'ขยายพื้นที่อัตโนมัติ':'จัดพื้นที่อัตโนมัติ')+' · '+thai(a.lines.length)+' บรรทัด':'เกินพื้นที่ '+thai(a.lines.length-10)+' บรรทัด · ภาพแสดง ๑๐ บรรทัดแรก ข้อความยังอยู่ครบ โปรดแบ่งเนื้อหาก่อนส่งออก';$('capInfo').classList.toggle('off',!a.fits);
  for(let i of [0,1])photoCanvas(p.pics[i],$('pic'+i));choose(selected);
  let d=$('tile'+at);if(d){mini(d.querySelector('canvas'),p);d.querySelector('.flag').innerHTML=mark(statusOf(p))}
 }
@@ -447,7 +460,7 @@ $('many').onchange=e=>{
  })
 };
 document.addEventListener('paste',e=>{if(job||$('panel').open||activeView!=='edit')return;let item=[...e.clipboardData.items].find(v=>v.type.startsWith('image/'));if(item){e.preventDefault();addPhoto(item.getAsFile(),selected)}});
-function hit(e){let r=sheet.getBoundingClientRect(),x=(e.clientX-r.left)*595.276/r.width,y=(e.clientY-r.top)*841.89/r.height,a=captionPlan(pages[at]);return [0,1].find(i=>x>=92&&x<=503&&Math.abs(y-(239.34-a.lift+i*(291-a.gap)))<=128.34)}
+function hit(e){let r=sheet.getBoundingClientRect(),x=(e.clientX-r.left)*595.276/r.width,y=(e.clientY-r.top)*841.89/r.height,a=captionPlan(pages[at]);return [0,1].find(i=>x>=92&&x<=503&&Math.abs(y-(a.photoTop+128.34+i*a.pitch))<=128.34)}
 function dropzone(el,k){
  el.ondragover=e=>{e.preventDefault();el.classList.add('over')};el.ondragleave=()=>el.classList.remove('over');
  el.ondrop=e=>{e.preventDefault();el.classList.remove('over');let i=k??hit(e);if(i!==undefined)addPhoto(e.dataTransfer.files[0],i)}
@@ -480,7 +493,7 @@ async function splitWord(arr,toc){
  const bundle=zip(files);return new Blob([bundle],{type:'application/zip'})
 }
 click('export',()=>{
- panel('ส่งออกแฟ้มผลงาน','<label class="field">หน้าที่ต้องการ<select id="range"><option value="all">ทั้งเล่ม ('+pages.length+' หน้า)</option><option value="one">หน้า '+(at+1)+' ที่กำลังเปิด</option><option value="picked" '+(picked.size?'':'disabled')+'>เฉพาะที่ติ๊ก ('+picked.size+' หน้า)</option></select></label><label class="field">คุณภาพรูปภาพ<select id="quality"><option value="0.95">สูง · สำหรับพิมพ์</option><option value="0.82">มาตรฐาน · ส่งออนไลน์</option><option value="0.60">ประหยัดพื้นที่</option></select></label><label><input type="checkbox" id="toc"> เพิ่มสารบัญอัตโนมัติเป็นหน้าแรก</label><p class="hint" id="result"></p><button id="wordOut" class="full primary">ดาวน์โหลด Word (.docx)</button><button id="pdfOut" class="full">ดาวน์โหลด PDF เต็มขอบ A4</button><button id="zipOut" class="full">แยก Word ตามหัวข้อ (.zip)</button><small style="display:block">คงเลขเอกสารตามเล่มเดิม สารบัญแสดงหน้าแรกของแต่ละหัวข้อในไฟล์ที่ส่งออก PDF เป็นภาพความละเอียด ๓๐๐ dpi</small>');
+ panel('ส่งออกแฟ้มผลงาน','<label class="field">หน้าที่ต้องการ<select id="range"><option value="all">ทั้งเล่ม ('+pages.length+' หน้า)</option><option value="one">หน้า '+(at+1)+' ที่กำลังเปิด</option><option value="picked" '+(picked.size?'':'disabled')+'>เฉพาะที่ติ๊ก ('+picked.size+' หน้า)</option></select></label><label class="field">คุณภาพรูปภาพ<select id="quality"><option value="0.95">สูง · สำหรับพิมพ์</option><option value="0.82">มาตรฐาน · ส่งออนไลน์</option><option value="0.60">ประหยัดพื้นที่</option></select></label><label><input type="checkbox" id="toc"> เพิ่มสารบัญอัตโนมัติเป็นหน้าแรก</label><p class="hint" id="result"></p><button id="wordOut" class="full primary">ดาวน์โหลด Word (.docx)</button><button id="pdfOut" class="full">ดาวน์โหลด PDF เต็มขอบ A4</button><button id="zipOut" class="full">แยก Word ตามหัวข้อย่อย (.zip)</button><small style="display:block">คงเลขเอกสารตามเล่มเดิม สารบัญแสดงหน้าแรกของแต่ละหัวข้อในไฟล์ที่ส่งออก PDF เป็นภาพความละเอียด ๓๐๐ dpi</small>');
  $('range').value=picked.size?'picked':'all';$('quality').value=String(quality);
  const get=()=>$('range').value==='one'?[pages[at]]:$('range').value==='picked'?pages.filter(p=>picked.has(p)):pages;
  function summary(){let arr=get(),bad=arr.filter(p=>statusOf(p)===2),missing=arr.filter(p=>statusOf(p)===1);
@@ -489,6 +502,7 @@ click('export',()=>{
  $('range').onchange=summary;summary();
  for(let [id,ext] of [['wordOut','docx'],['pdfOut','pdf'],['zipOut','zip']])click(id,()=>{
  let arr=get(),toc=$('toc').checked;quality=+$('quality').value;
+ if(arr.some(p=>statusOf(p)===2))return;
  if(arr.some(p=>statusOf(p)===1)&&!confirm('ยังมีหน้าที่รูปหรือคำบรรยายไม่ครบ ต้องการส่งออกต่อหรือไม่'))return;
  task('กำลังสร้างไฟล์…',async()=>{await new Promise(r=>setTimeout(r,40));let blob=ext==='docx'?makeWord(arr,toc):ext==='pdf'?await makePDF(arr,toc):await splitWord(arr,toc);
  download(blob,bookName.replace(/[^ก-๙a-zA-Z0-9 _.-]/g,'_')+'-'+arr.length+'.'+ext)})
@@ -548,7 +562,7 @@ async function duplicates(arr){
  let seen=new Map(),dup=new Map();for(let [i,p] of arr.entries()){if(!filled(p))continue;let k=await pageSignature(p);if(seen.has(k))dup.set(i,seen.get(k));else seen.set(k,i)}return dup
 }
 let candidates=[],imports=[];
-async function preflight(files,append){
+async function preflight(files,append,viaLab=false){
  await settle();imports=[];candidates=[];let prev=new Set(plan.files),all=append?pages.slice():[],errors=[];
  for(let file of files){
  try{let hash=await digestBlob(file),rec=await readWord(file);let repeated=prev.has(hash);prev.add(hash);
@@ -574,7 +588,7 @@ async function preflight(files,append){
  let list=[...new Set(chosen.map(c=>c.src.hash))],firstSrc=chosen[0].src,opts=firstSrc.rec;
  if(append){if(pages.length===1&&!actual(0)){pages=[];picked.clear()}at=pages.length;pages.push(...arr);plan.files=[...new Set([...plan.files,...list])];structure('รวมไฟล์ Word')}
  else{defaults();$('num').value=opts.num;$('captionFont').value=opts.cap;$('headFont').value=opts.font;if([1,1.5,2,2.5].includes(opts.stroke))$('stroke').value=String(opts.stroke);$('captionFont').onchange();pages=arr;newBook(firstSrc.name.replace(/\.docx$/i,'')+(list.length>1?' รวมเล่ม':''),{...blankPlan(),files:list,theme:opts.theme||themeDefault})}
- imports=[];candidates=[];goScreen('edit');msg('นำเข้าแล้ว '+thai(arr.length)+' หน้า · ตรวจสอบคำบรรยายก่อนส่งออก')
+ imports=[];candidates=[];goScreen('edit');if(viaLab){queue=[];$('export').click()}msg('นำเข้าแล้ว '+thai(arr.length)+' หน้า · ตรวจสอบคำบรรยายก่อนส่งออก')
  })
  })
 }
@@ -630,8 +644,8 @@ function detailsForBook(){
  return {rows,work,total,ok,photos,done:rows.filter(r=>r.st===5).length}
 }
 function goScreen(s){
- activeView=s;$('editor').hidden=s!=='edit';$('home').hidden=s==='edit';
- for(let k of ['home','todo','edit'])$('go'+k).classList.toggle('sel',s===k);
+ if(s==='tools'&&activeView!=='tools')window.scrollTo(0,0);$('lab').hidden=s!=='tools';activeView=s;$('editor').hidden=s!=='edit';$('home').hidden=s==='edit'||s==='tools';
+ for(let k of ['home','todo','edit','tools'])$('go'+k).classList.toggle('sel',s===k);
  if(s==='edit'){show();$('tile'+at)?.scrollIntoView({block:'nearest'})}else renderHome()
 }
 function jumpPage(i){closePanel();goScreen('edit');goto(i)}
@@ -641,6 +655,7 @@ function addFor(k){
 }
 const pill=st=>'<span class="pill st'+st+'">'+stateLabels[st]+'</span>';
 function renderHome(){
+ if(activeView==='tools'){if(lastLabBook!==current){omit.clear();receipt='';lastLabBook=current}toolsPage();return}
  if(activeView==='edit')return;
  let {rows,work,total,ok,photos,done}=detailsForBook(),rate=Math.round(done*100/keys.length),open=plan.tasks.filter(t=>!t.done);
  let stat=(icon,val,label,bg,fg,act)=>'<button data-act="'+act+'"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="--bg:'+bg+';--fg:'+fg+'"><path d="'+paths[icon]+'"/></svg><div><b>'+val+'</b><small>'+label+'</small></div></button>';
@@ -651,7 +666,7 @@ function renderHome(){
  }).join('');
  const issues=work.map(([i,t])=>'<button class="linebtn" data-act="jump:'+i+'"><span>'+t+'</span><b>หน้า '+thai(i+1)+' ›</b></button>').join('');
  const needs=rows.filter(r=>r.st!==5&&r.indices.length).map(r=>'<button class="linebtn" data-act="cfg:'+r.k+'"><span>'+thai(r.k)+' · '+stateLabels[r.st]+'</span><b>'+(r.indices.length<r.target?'เพิ่มอีก '+(r.target-r.indices.length)+' หน้า':'ดูงาน')+' ›</b></button>').join('');
- $('home').innerHTML=(activeView==='home'?'<div class="hero"><div><span class="eyebrow">MY PORTFOLIO &nbsp; / &nbsp; ภาพรวม</span><h1>'+esc(bookName)+'</h1><p>ยืนยันแล้ว '+done+' จาก 20 หัวข้อ · รอตรวจ '+rows.filter(r=>r.st===3).length+' หัวข้อ · งานส่วนตัวค้าง '+open.length+' รายการ</p><div class="row"><button class="primary" data-act="resume">ทำงานต่อ · หน้า '+thai(at+1)+'</button><button data-act="remaining">ดูงานที่เหลือ</button><button data-act="import">นำเข้าไฟล์เดิม</button></div></div><div class="ring" style="--n:'+rate+'%"><div><strong>'+rate+'%</strong><small>เสร็จสมบูรณ์</small></div></div></div><div class="stats">'+stat('book',total,'หน้าทั้งหมด','#eee8fc','#7951b0','resume')+stat('check',ok,'หน้าข้อมูลครบ','#dcf6ee','#16765e','inspect')+stat('images',photos,'รูปที่ใส่แล้ว','#fce6f0','#bc4277','resume')+stat('zoom',work.length,'หน้าต้องแก้ไข','#ffefdb','#a25a09','inspect')+'</div>':'<div class="spread"><h1>เช็กลิสต์ · '+esc(bookName)+'</h1><button data-act="resume">ทำงานต่อ →</button></div>')+
+ $('home').innerHTML=(activeView==='home'?'<div class="hero"><div><span class="eyebrow">I LOVE LUKWA &nbsp; / &nbsp; ภาพรวม</span><h1>'+esc(bookName)+'</h1><p>ยืนยันแล้ว '+done+' จาก 20 หัวข้อ · รอตรวจ '+rows.filter(r=>r.st===3).length+' หัวข้อ · งานส่วนตัวค้าง '+open.length+' รายการ</p><div class="row"><button class="primary" data-act="resume">ทำงานต่อ · หน้า '+thai(at+1)+'</button><button data-act="remaining">ดูงานที่เหลือ</button><button data-act="import">นำเข้าไฟล์เดิม</button></div></div><div class="ring" style="--n:'+rate+'%"><div><strong>'+rate+'%</strong><small>เสร็จสมบูรณ์</small></div></div></div><div class="qbar"><button data-act="quick:split"><b>แยกหัวข้อ</b>Word ใน ZIP</button><button data-act="quick:shrink"><b>บีบอัดไฟล์</b>ลดขนาด Word</button><button data-act="quick:merge"><b>รวมเล่ม</b>หลายไฟล์เป็นเล่มเดียว</button><button data-act="quick:audit"><b>เทียบหัวข้อ</b>ตรวจ 20 ข้อ</button></div><div class="stats">'+stat('book',total,'หน้าทั้งหมด','#eee8fc','#7951b0','resume')+stat('check',ok,'หน้าข้อมูลครบ','#dcf6ee','#16765e','inspect')+stat('images',photos,'รูปที่ใส่แล้ว','#fce6f0','#bc4277','resume')+stat('zoom',work.length,'หน้าต้องแก้ไข','#ffefdb','#a25a09','inspect')+'</div>':'<div class="spread"><h1>เช็กลิสต์ · '+esc(bookName)+'</h1><button data-act="resume">ทำงานต่อ →</button></div>')+
  '<div class="dash"><div class="box"><div class="spread"><h2>เช็กลิสต์ 20 หัวข้อ</h2><button data-act="print">พิมพ์ / บันทึก PDF</button></div><div class="spread" style="margin:12px 0"><label><input id="leftOnly" type="checkbox" '+(unfinished?'checked':'')+'> เฉพาะงานที่ยังไม่เสร็จ</label><small>เป้าเริ่มต้น 1 หน้า · ยืนยันเองเมื่อผ่านการตรวจ</small></div>'+ (checklist||'<p class="blank">ยืนยันครบทุกหัวข้อแล้ว</p>')+'</div><div><div class="box"><div class="spread"><h2>สิ่งที่ต้องทำ</h2><button data-act="inspect">ตรวจละเอียด</button></div>'+ (issues+needs||'<p class="blank">ยังไม่มีหน้าที่ต้องแก้</p>')+'<p class="muted" style="margin-top:10px">ยังไม่มีผลงาน '+rows.filter(r=>!r.indices.length).length+' หัวข้อ · ดูในเช็กลิสต์</p></div><div class="box"><h2>งานส่วนตัว · '+open.length+' ค้าง</h2><form id="newTask" class="row" style="margin:12px 0"><input class="grow" id="taskText" maxlength="250" required placeholder="เช่น ขอเกียรติบัตรจากครู"><button class="primary">เพิ่ม</button></form>'+plan.tasks.map((t,i)=>unfinished&&t.done?'':'<div class="todo '+(t.done?'done':'')+'"><input type="checkbox" aria-label="งานเสร็จ" data-task="'+i+'" '+(t.done?'checked':'')+'><span class="grow">'+esc(t.text)+'</span><button class="plain" data-act="del:'+i+'" aria-label="ลบงาน">×</button></div>').join('')+'</div><div class="box"><h3>สำรองก่อนย้ายเครื่อง</h3><p class="muted">ไฟล์สำรองเก็บรูป เช็กลิสต์ และงานส่วนตัวของเล่มนี้</p><button class="full" data-act="backup">ดาวน์โหลด .pfwork</button></div></div></div>';
  $('leftOnly').onchange=e=>{unfinished=e.target.checked;renderHome()};
  $('newTask').onsubmit=e=>{e.preventDefault();let text=$('taskText').value.trim();if(text){plan.tasks.push({text,done:false});changed('เพิ่มงานส่วนตัว');$('taskText').focus()}};
@@ -660,7 +675,7 @@ function renderHome(){
 $('home').onchange=e=>{if(e.target.dataset.task!==undefined){plan.tasks[+e.target.dataset.task].done=e.target.checked;changed('ทำงานส่วนตัว')}};
 $('home').onclick=e=>{
  let a=e.target.closest('[data-act]');if(!a)return;let [cmd,k]=a.dataset.act.split(':');
- if(cmd==='resume')goScreen('edit');if(cmd==='remaining'){unfinished=true;goScreen('todo')}
+ if(cmd==='quick'){toolMode=k;$('gotools').click();return}if(cmd==='resume')goScreen('edit');if(cmd==='remaining'){unfinished=true;goScreen('todo')}
  if(cmd==='jump')jumpPage(+k);if(cmd==='cfg')configTopic(k);
  if(cmd==='open'){let r=detailsForBook().rows.find(r=>r.k===k);r.indices.length?configTopic(k):addFor(k)}
  if(cmd==='import')$('files').click();if(cmd==='inspect')$('check').click();if(cmd==='backup')$('backup').click();
@@ -910,6 +925,92 @@ function designDialog(){
  })
 }
 click('themes',designDialog);
+async function tightZip(files){
+ let data=[],cd=[],pos=0,size=0,count=0;
+ function record(...fields){let a=[];for(let [v,n] of fields)for(let i=0;i<n;i++)a.push(v>>>(8*i)&255);return Uint8Array.from(a)}
+ for(let [name,b] of Object.entries(files)){
+ let n=enc.encode(name),crc=-1;for(let x of b)crc=tab[(crc^x)&255]^(crc>>>8);crc^=-1;
+ let payload=b,method=0;
+ if(b.length>100&&!/\.(png|jpe?g)$/i.test(name)&&typeof CompressionStream!=='undefined'){
+ try{let raw=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());if(raw.length<b.length){payload=raw;method=8}}catch{}}
+ let shared=[[20,2],[2048,2],[method,2],[0,2],[33,2],[crc,4],[payload.length,4],[b.length,4],[n.length,2],[0,2]];
+ let a=record([0x04034b50,4],...shared),d=record([0x02014b50,4],[20,2],...shared,[0,2],[0,2],[0,2],[0,4],[pos,4]);
+ data.push(a,n,payload);cd.push(d,n);size+=d.length+n.length;pos+=a.length+n.length+payload.length;count++}
+ return new Blob([...data,...cd,record([0x06054b50,4],[0,2],[0,2],[count,2],[count,2],[size,4],[pos,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+async function rawParts(file){
+ const buf=await file.arrayBuffer(),dv=new DataView(buf),u=i=>dv.getUint16(i,true),v=i=>dv.getUint32(i,true),entries=new Map();
+ let end=buf.byteLength-22;while(end>0&&v(end)!==0x06054b50)end--;
+ let o=v(end+16);
+ for(let j=0;j<u(end+10);j++){if(v(o)!==0x02014b50)throw Error();let key=dec.decode(buf.slice(o+46,o+46+u(o+28))),p=v(o+42),start=p+30+u(p+26)+u(p+28),len=v(o+20),method=u(o+10);
+ entries.set(key,async()=>{let b=new Blob([buf.slice(start,start+len)]);return method===0?b:await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()});o+=46+u(o+28)+u(o+30)+u(o+32)}
+return entries}
+let lastLabBook='',toolMode='split',queue=[],level='main',omit=new Set(),strength='95',receipt='',merging=false;
+const mainKey=k=>k.split('.').slice(0,2).join('.'),sizeMB=n=>(n/1048576).toFixed(2)+' MB';
+const refs=[6,8,9,10,10,10,11,12,12,13,13,14,14,15,16,16,16,17,17,18];
+const rubric={'1.2.2':'สามารถทำงานเป็นกลุ่มและทำงานร่วมกับผู้อื่นหรือร่วมกับกลุ่มได้','1.2.3':'สามารถนำทรัพยากร ข้อมูล สารสนเทศ และเทคโนโลยีมาใช้ในการทำงานอย่างมีประสิทธิภาพ','1.4.1':'มีความซื่อสัตย์ มีระเบียบวินัยและมีความรับผิดชอบ','1.4.2':'มีความกตัญญูกตเวที เสียสละและเอื้อเฟื้อเผื่อแผ่','1.4.3':'รู้จักประหยัด อดออม และใช้สิ่งของอย่างคุ้มค่า','1.4.5':'มีความจงรักภักดีต่อสถาบันชาติ ศาสนา และพระมหากษัตริย์','1.5.1':'สามารถใช้ภาษาไทยได้อย่างถูกต้องตามหลักภาษาไทย','1.5.3':'มีจิตสำนึกในการอนุรักษ์และใช้ทรัพยากรธรรมชาติ พลังงานและสิ่งแวดล้อมที่มีอยู่ให้ยั่งยืน'};
+function refTitle(k,form){const t=pack.topics[k].title;return form==='score'&&rubric[k]?thai(k)+' '+rubric[k]:form==='report'&&k==='1.4.4'?t+'และมีความรับผิดชอบ':t}
+function buckets(){
+ let m=new Map();pages.forEach((p,i)=>{if(!actual(i))return;let k=level==='main'?mainKey(p.key):p.key;if(!m.has(k))m.set(k,[]);m.get(k).push(p)});return [...m].sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}))
+}
+function toolsPage(){
+ let rows=buckets(),used=pages.filter((p,i)=>actual(i)),covered=groups(used).size;
+ let split=toolMode==='split',merge=toolMode==='merge',audit=toolMode==='audit';
+ const row=(k,ps)=>'<label class="piece"><input type="checkbox" data-part="'+k+'" '+(omit.has(k)?'':'checked')+'><span>'+esc(level==='main'&&k.startsWith('1.')?pack.topics[ps[0].key].group:pack.topics[ps[0].key].title)+'</span><b>'+ps.length+' หน้า</b></label>';
+ $('lab').innerHTML=`<div class="lh"><div><small>I LOVE LUKWA &nbsp; / &nbsp; เครื่องมือเอกสาร</small><h1>${esc(bookName)}</h1><span>${used.length} หน้า &nbsp; · &nbsp; มีหน้าใน ${covered} จาก 20 หัวข้อ</span></div><button id="labLoad">นำเข้า Word / ไฟล์สำรอง</button></div>
+ <div class="ltabs">${[['split','แยกหัวข้อ','Word แยกไฟล์ใน ZIP'],['shrink','บีบอัดไฟล์','ลดขนาด Word'],['merge','รวมเล่ม','เรียงและรวม Word'],['audit','เทียบหัวข้อ','PDF ตัวอย่าง 20 ข้อ']].map(([k,a,b],i)=>`<button data-tool="${k}" aria-pressed="${toolMode===k}"><span>0${i+1}</span><strong>${a}</strong><small>${b}</small></button>`).join('')}</div>
+ <div class="lgrid"><div class="lp">${split?`<div class="spread"><h2>เลือกหัวข้อที่ต้องการ</h2><button id="togglePart">เลือกทั้งหมด / ล้าง</button></div><select id="gran"><option value="main">หัวข้อหลัก • 1.1, 1.2, … 1.5 และ 2.1–2.3</option><option value="sub">หัวข้อย่อย • 1.1.1, 1.1.2, …</option></select><p>รวมหน้าที่อยู่หัวข้อเดียวกันไว้ในไฟล์เดียวตามลำดับเดิม</p>${rows.map(x=>row(...x)).join('')||'นำเข้าไฟล์หรือเพิ่มหน้าในเล่มก่อน'}`:
+ merge?`<h2>เรียงไฟล์จากบนลงล่าง</h2><p>เลือกไฟล์ .docx ของเว็บนี้อย่างน้อย 2 ไฟล์ ใช้ธีมจากไฟล์แรกที่เลือกนำเข้า ไฟล์ Word ที่จัดหน้าแบบอื่นอาจเปลี่ยนรูปแบบ</p><button class="drop" id="moreFiles">＋ เพิ่มไฟล์ Word หลายไฟล์</button><input hidden id="mergeFiles" type="file" accept=".docx" multiple>${queue.map((f,i)=>`<div class="piece"><span>${i+1}. ${esc(f.name)}<small>${sizeMB(f.size)}</small></span>${['↑','↓','ลบ'].map((v,j)=>`<button data-mv="${i},${j}" ${(!j&&!i||j===1&&i===queue.length-1)?'disabled':''}>${v}</button>`).join('')}</div>`).join('')}`:
+ audit?`<h2>หัวข้อในเล่มเทียบกับแบบบันทึก</h2><p>อ้างอิง PDF ธนกร หน้า 6–18 และแบบประเมินหน้า 19–20 นับหน้าตามไฟล์ PDF</p>${keys.map((k,i)=>{let ps=used.filter(p=>p.key===k),t=refTitle(k,'report'),s=refTitle(k,'score');return `<div class="piece"><span>${esc(t)}<small>หน้า ${refs[i]}${s!==t?' · แบบประเมินใช้ “'+esc(s)+'”':''}</small></span><button data-key="${k}">${ps.length?ps.length+' หน้า':'+ เพิ่มหน้า'}</button></div>`}).join('')}`:
+ `<h2>ลดขนาดรูปใน Word</h2><p>บีบอัดรูป JPEG และโครงสร้างไฟล์ โดยคงขนาดกรอบ ฟอนต์ และตำแหน่งเดิม</p><button class="drop" id="single">เลือก Word จากเครื่อง (.docx)</button><input type="file" hidden id="sfile" accept=".docx"><p>หรือใช้เล่มที่กำลังเปิดอยู่</p><p>ระดับคุณภาพเป็นค่าของภาพ JPEG ขนาดไฟล์ที่ลดได้ขึ้นกับรูปแต่ละใบ ถ้ารูปถูกบีบอัดอยู่แล้ว ขนาดอาจลดลงเล็กน้อย รูป PNG จะคงเดิม</p>`}</div>
+ <div class="lp side">${audit?`<h2>เว็บมีครบ 20 ข้อ</h2><p>เล่มนี้ยังขาด ${20-covered} หัวข้อ การมีหน้าไม่ได้แปลว่ารูปและคำบรรยายครบ</p><select id="refForm"><option value="report">ตามแบบบันทึก หน้า 6–18</option><option value="score">ตามแบบประเมิน หน้า 19–20</option></select><button class="primary full" id="applyRef">ปรับชื่อหัวข้อย่อยในเล่มนี้</button>`:
+ merge?`<h2>${queue.length} ไฟล์</h2><p>ตรวจหน้าซ้ำและหัวข้อก่อนสร้างเล่มใหม่ จากนั้นกดส่งออกเป็น Word หรือ PDF ได้ทันที</p><button id="joinNow" class="primary full" ${queue.length<2?'disabled':''}>ตรวจไฟล์และรวมเล่ม</button>`:
+ `<h2 id="ltotal">เล่มปัจจุบัน · ${used.length} หน้า</h2><label>คุณภาพรูป<select id="strength">${split?'<option value="95">สูงสุด · 95%</option>':''}<option value="82">สมดุล · 82%</option><option value="65">ไฟล์เล็ก · 65%</option><option value="45">ประหยัดพื้นที่ · 45%</option></select></label><button id="runLab" class="primary full" ${used.length?'':'disabled'}>${split?'ดาวน์โหลด ZIP':'บีบอัดเล่มปัจจุบัน'}</button><div role="status" id="receipt">${esc(receipt)}</div>` }
+ <small>ประมวลผลบนเครื่องของคุณ · เก็บไฟล์ต้นฉบับไว้เสมอ</small><button class="full" id="backEdit">กลับไปแก้ไขเอกสาร</button></div></div>`;
+ click('labLoad',()=>$('files').click());click('backEdit',()=>goScreen('edit'));
+ $('lab').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{toolMode=b.dataset.tool;receipt='';toolsPage()});
+ if(audit){
+ $('lab').querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{let k=b.dataset.key,i=pages.findIndex((p,j)=>actual(j)&&p.key===k);if(i<0)addFor(k);else goto(i)});
+ click('applyRef',()=>{if(!confirm('แทนที่ชื่อหัวข้อย่อยทุกหน้าในเล่มนี้ รวมถึงชื่อที่เคยแก้เองหรือไม่'))return;for(let p of pages)p.headings[p.key]=refTitle(p.key,$('refForm').value);structure('ปรับชื่อตาม PDF');goScreen('edit')});return}
+ if(merge){
+ click('moreFiles',()=>$('mergeFiles').click());$('mergeFiles').onchange=e=>{queue.push(...e.target.files);toolsPage()};
+ $('lab').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{let [i,j]=b.dataset.mv.split(',').map(Number);let f=queue.splice(i,1)[0];if(j!==2)queue.splice(i+(j?1:-1),0,f);toolsPage()});
+ click('joinNow',()=>task('กำลังตรวจไฟล์…',async()=>{await preflight(queue,false,true);if($('sortImport'))$('sortImport').checked=false}));return}
+ $('strength').value=strength==='95'&&!split?'82':strength;
+ $('strength').onchange=e=>strength=e.target.value;
+ let selectedRows=()=>rows.filter(([k])=>!omit.has(k));
+ if(split){
+ $('gran').value=level;$('gran').onchange=e=>{level=e.target.value;omit.clear();receipt='';toolsPage()};
+ click('togglePart',()=>{omit=omit.size?new Set():new Set(rows.map(x=>x[0]));toolsPage()});
+ function tally(){let a=selectedRows();$('ltotal').textContent=a.length+' ไฟล์ · '+a.reduce((n,x)=>n+x[1].length,0)+' หน้า';$('runLab').disabled=!a.length}
+ $('lab').querySelectorAll('[data-part]').forEach(b=>b.onchange=()=>{omit[b.checked?'delete':'add'](b.dataset.part);tally()});tally()
+ }else{
+ click('single',()=>$('sfile').click());$('sfile').onchange=e=>{let f=e.target.files[0];if(f)task('บีบอัด Word…',()=>reduceFile(f,f.name))}
+ }
+ click('runLab',()=>{let a=split?selectedRows():[['book',used]],ps=a.flatMap(x=>x[1]),bad=ps.filter(p=>statusOf(p)===2);
+ if(bad.length)return panel('ข้อความยาวเกินพื้นที่ A4','<p>เลือกหน้าเพื่อแก้คำบรรยาย ข้อความยังอยู่ครบในช่องแก้ไข</p>'+bad.map(p=>'<button class="entry" onclick="jumpPage('+pages.indexOf(p)+')">หน้า '+thai(pages.indexOf(p)+1)+'</button>').join(''));
+ if(ps.some(p=>statusOf(p)===1)&&!confirm('มีหน้าที่ยังใส่ข้อมูลไม่ครบ ส่งออกต่อหรือไม่'))return;
+ task('เตรียมไฟล์…',async()=>{let q=quality;try{quality=split?+$('strength').value/100:.95;
+ if(!split)return await reduceFile(makeWord(used,false),bookName+'.docx');
+ let files={};for(let [k,arr] of a){progress('สร้าง '+k+'.docx');await new Promise(r=>setTimeout(r,15));files[k+'.docx']=new Uint8Array(await (await tightZip(makeWord(arr,false,true))).arrayBuffer())}
+ let out=zip(files);download(new Blob([out],{type:'application/zip'}),'Lukwa-'+level+'.zip');receipt=a.length+' ไฟล์ · '+sizeMB(out.size)
+ }finally{quality=q}})})
+}
+async function reduceFile(file,name){
+ let q=+$('strength').value/100,entries=await rawParts(file),files=Object.create(null);
+ if(!entries.has('word/document.xml'))throw Error('เลือกไฟล์ Word .docx ที่ไม่ติดรหัสผ่าน');
+ let i=0;for(let [k,get] of entries){
+ let blob=await get();
+ if(/^word\/media\/.*\.jpe?g$/i.test(k)){
+ progress('บีบอัดรูปที่ '+(++i));let img=await loadImg(blob),c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);
+ let small=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(small&&small.size<blob.size)blob=small;c.width=1;img.src=''
+ }
+ files[k]=new Uint8Array(await blob.arrayBuffer())}
+ let out=await tightZip(files);if(out.size>=file.size)out=file;
+ receipt=sizeMB(file.size)+' → '+sizeMB(out.size)+' · ลดลง '+((1-out.size/file.size)*100).toFixed(1)+'%';
+ download(out,name.replace(/\.docx$/i,'')+'-small.docx')
+}
+click('gotools',()=>{omit.clear();receipt='';goScreen('tools')});
+
 const startup=start();
 startup.then(()=>goScreen('home'));
 </script></html>
