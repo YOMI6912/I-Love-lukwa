@@ -21,11 +21,39 @@
 #cut{max-width:1220px;margin:auto;padding:20px 18px 90px}#cut h1{margin:4px 0;font-size:25px}#addDocs{color:#52349c;background:white}#dropDocs{text-align:center;cursor:pointer}#docCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}.pageBox{background:#f6f5fa;border:2px solid #ece9f3;padding:8px;border-radius:13px;min-width:0}.pageBox.chosen{border-color:#a995e5;background:#f6f2ff}.pageBox img{display:block;width:100%;height:178px;object-fit:contain;cursor:zoom-in;margin:7px 0}.pageBox label,.pageBox footer{display:flex;align-items:center;justify-content:space-between;gap:3px;cursor:pointer}.pageBox b{background:#5437ac;color:white;border-radius:5px;padding:2px 7px}.pageBox small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pageBox button{padding:4px 10px}.pageBox input{width:19px;height:19px;accent-color:#5437ac}#doneCut{font-weight:bold;color:#126454;white-space:pre-wrap;overflow-wrap:anywhere}#cut hr{border:0;border-top:1px solid #e8e4f1;margin:18px 0}#cut .side{position:static}#menu #gocut{background:#dbf5ef;color:#145a50}#menu #gocut.sel{background:#11685c;color:white}#cut .side small{display:block}#cutRange{padding:10px}#cut .full{width:100%}#cut .row{flex-wrap:wrap}#cut .lgrid{grid-template-columns:minmax(0,2fr) minmax(290px,1fr)}@media(max-width:820px){#cut{padding:10px}#cut .lgrid{grid-template-columns:1fr}#docCards{grid-template-columns:1fr 1fr;gap:6px}.pageBox img{height:140px}#cut .side{grid-row:1}#cut .lp:first-child{display:contents}#dropDocs{grid-row:1}#cut .lp.side{grid-row:auto}}
 .pageBox .removeOne{width:100%;margin-top:6px;font-size:13px;padding:4px;background:white}.pageBox footer button{padding:5px 8px}#cut small{overflow-wrap:anywhere}
 .wholeItem{display:flex;gap:6px;align-items:center;border-bottom:1px solid #e6e2f4;padding:10px 0}.wholeItem span{flex:1;overflow-wrap:anywhere}.wholeItem button{padding:7px 12px}#wholeList{max-height:48vh;overflow:auto}#cut .lh{flex-wrap:wrap;gap:10px}
+#formB{padding:0;width:min(1280px,98vw);max-width:98vw;height:95dvh;max-height:95dvh;border:0;border-radius:19px;background:#f2f1f8;color:#24213c;overflow:auto}
+#formB::backdrop{background:#161335ab}#formB header{display:flex;align-items:center;justify-content:space-between;background:white;gap:8px;padding:12px 18px;border-bottom:1px solid #ddd9ed;flex-wrap:wrap;position:static}
+.fbGrid{display:grid;grid-template-columns:minmax(345px,39%) 1fr;height:calc(95dvh - 75px)}#formB aside{background:white;overflow:auto;padding:18px;display:block;position:static;max-height:none;width:auto}
+#formB small{display:block;color:#67627d;line-height:1.55;font-size:13px}#formB label,#formB details{display:block;margin:12px 0}#formB summary{cursor:pointer;color:#533c9e;font-weight:700}#formB .row{display:flex;gap:6px;flex-wrap:wrap}
+#formB input:not([type=checkbox]),#formB textarea,#formB select{display:block;width:100%;margin:5px 0 10px;max-width:100%;padding:9px;font:inherit}
+#formB #fbFile{display:none}#formB #fbList{background:#f1effc;color:#4b359a}#formB main{display:flex;flex-direction:column;align-items:center;gap:10px;overflow:auto;padding:12px;width:auto;margin:0}#fbPaper{width:min(100%,max(390px,calc((95dvh - 160px)*.707)));height:auto;box-shadow:0 3px 18px #30276023;flex:none}#fbNote{color:#8e410f}#formB button{padding:8px 12px}#formB main .row{align-items:center}#formB [hidden]{display:none!important}
+@media(max-width:800px){.fbGrid{display:block;height:auto}#formB aside{overflow:visible}#formB main{padding-bottom:35px}}
 </style>
 <article>
 <header><b class="brand row" id="brand" title="กลับไปหน้าภาพรวม"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffacc2"/><path d="M18 28L7 17C0 7 13 3 18 11C23 3 36 7 29 17Z" fill="#542544"/></svg><span>I Love <i>lukwa</i></span></b><select id="books" aria-label="เลือกเล่ม"></select><button id="library" data-icon="book">จัดการเล่ม</button>
 <span id="sync" class="grow" role="status">กำลังเปิดงาน…</span><button id="recover" data-icon="undo">กู้คืน</button><button id="check" data-icon="check">ตรวจงาน</button><button class="primary" id="export" data-icon="download">ส่งออก</button></header>
-<div id="menu"><button id="gohome">ภาพรวม</button><button id="gotodo">เช็กลิสต์</button><button id="goedit">แก้ไขเอกสาร</button><button id="gocut">ตัดและรวมหน้า</button><button id="gotools">แยก · บีบอัด · รวมเล่ม</button><button id="openFiles">นำเข้าไฟล์</button><button id="themes">หัว–ท้าย / สี</button><button id="find">ค้นหาและแทนที่</button><button id="organize">จัดระเบียบทั้งเล่ม</button></div><section hidden id="cut">
+<div id="menu"><button id="gohome">ภาพรวม</button><button id="gotodo">เช็กลิสต์</button><button id="goedit">แก้ไขเอกสาร</button><button id="goformB">แบบรายงาน ข.</button><button id="gocut">ตัดและรวมหน้า</button><button id="gotools">แยก · บีบอัด · รวมเล่ม</button><button id="openFiles">นำเข้าไฟล์</button><button id="themes">หัว–ท้าย / สี</button><button id="find">ค้นหาและแทนที่</button><button id="organize">จัดระเบียบทั้งเล่ม</button></div><dialog id="formB">
+<header><div><b>แบบรายงาน ข.</b> <small id="fbSave"></small></div><div class="row"><button id="fbPdf">PDF คงหน้า</button><button id="fbLock" class="primary">Word ล็อกหน้า (ภาพ)</button><button id="fbWord">Word แก้ไขได้</button><button id="fbClose">ปิด</button></div></header>
+<div class="fbGrid"><aside>
+<div class="row"><button id="fbBook" class="primary">ดึงคำบรรยายเล่มนี้</button><button id="fbImport">นำเข้า Word</button><input type="file" hidden id="fbFile" accept=".docx"></div>
+<small>ใช้ได้ทั้งพอร์ตและแบบรายงาน ข. • สำเนาแยกจากพอร์ต บันทึกในเบราว์เซอร์นี้ตามเล่ม</small>
+<details id="fbInfo"><summary>ข้อมูลผู้เสนอและผู้ลงนาม</summary>
+<label>ชื่อ นามสกุล และชั้นเรียน<input id="fbName" placeholder="ชื่อ … นามสกุล … กำลังศึกษาอยู่ชั้น …"></label>
+<label>สถานศึกษา อำเภอ จังหวัด<input id="fbSchool" placeholder="ชื่อสถานศึกษา … อำเภอ … จังหวัด …"></label>
+<label>ข้อความนำฝั่งซ้าย<textarea id="fbIntro" rows="2"></textarea></label>
+<label>รายชื่อผู้ลงนาม บรรทัดละคน เริ่มจากประธาน<textarea rows="4" id="fbSign"></textarea></label></details>
+<div class="row"><button id="fbPin">ล็อกจุดเริ่มแต่ละหน้า</button><button id="fbFlow">จัดหน้าใหม่</button></div><small>ล็อกให้รายการแรกของแต่ละหน้าเริ่มหน้าใหม่เสมอ หากเพิ่มข้อความจนเต็ม เว็บจะแทรกหน้าให้</small><div class="row"><button id="fbAdd">＋ เพิ่มผลงาน</button><button id="fbUndo">↶ ย้อนกลับ</button><button id="fbSort">เรียงตามหัวข้อ</button></div>
+<select id="fbList" aria-label="เลือกรายการ"></select>
+<div id="fbFields"><label>หัวข้อฝั่งซ้าย<select id="fbKey"></select></label>
+<label>เลขเอกสาร เช่น ๑ หรือ ๑–๓<input id="fbNo"></label>
+<label>หลักฐานและหรือกรณีตัวอย่าง<textarea id="fbText" rows="6" placeholder="พิมพ์หรือวางคำบรรยายใต้รูป"></textarea></label>
+<label><input type="checkbox" id="fbBreak"> เริ่มรายการนี้ในหน้าใหม่</label>
+<div class="row"><button id="fbUp">↑ เลื่อนขึ้น</button><button id="fbDown">↓ เลื่อนลง</button><button id="fbDelete" class="danger">ลบรายการ</button></div></div>
+<p id="fbNote" role="status"></p>
+<small>ล็อกขนาด A4 และความกว้างตาราง • รายการที่ไม่พอจะขึ้นหน้าใหม่พร้อมหัวตาราง ถ้ายาวเกินหนึ่งหน้าจะแบ่งพร้อมคำว่า (ต่อ) PDF กับ Word ล็อกหน้าเป็นภาพ แก้ไขข้อความในเว็บก่อนส่งออก ส่วน Word แก้ไขได้ควรเปิดด้วย TH SarabunIT๙ และตรวจการตัดบรรทัดอีกครั้ง</small>
+</aside>
+<main><div class="row"><button id="fbPrev">←</button><b id="fbPage"></b><button id="fbNext">→</button></div><canvas id="fbPaper"></canvas></main></div></dialog>
+<section hidden id="cut">
 <div class="lh"><div><small>I LOVE LUKWA &nbsp; / &nbsp; จัดการเอกสาร</small><h1>ตัดหน้าและรวมไฟล์</h1>จัดหน้าข้ามไฟล์ได้โดยไม่แก้ต้นฉบับ</div><div class="row"><button id="wholeWord" class="primary">รวม Word ทั้งไฟล์</button><input type="file" multiple hidden accept=".docx" id="wholePicker"><button id="addDocs">＋ เพิ่มไฟล์เพื่อตัดหน้า</button></div></div>
 <input hidden multiple type="file" id="pickedDocs" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.txt">
 <div class="lgrid"><div class="lp">
@@ -1072,7 +1100,7 @@ async function floatingPortfolio(file,entries,xml){
  let num=lines.find(t=>t.replace(/\s+/g,'').includes('เอกสารหมายเลข'))||'',titles=lines.filter(t=>!t.replace(/\s+/g,'').includes('เอกสารหมายเลข'));
  return {num,titles,frames,caption:caps.join(' ').replace(/^[-•]\s*/,'')}
  });
- return {file,count:items.length,starts,legacy:true,async draw(i,max){
+ return {file,count:items.length,starts,formRows:items.map(p=>({...headerData([...p.titles,p.num]),caption:p.caption})),legacy:true,async draw(i,max){
  const p=items[i],c=cutCanvas(595.276*max/841.89,max),g=c.getContext('2d');g.scale(c.width/595.276,c.height/841.89);drawBands(g,originalStyle);
  g.fillStyle='white';g.textAlign='center';g.textBaseline='middle';g.font='bold 16px "TH SarabunPSK","Noto Sans Thai",sans-serif';
  g.fillText(p.titles[0]||'',275,23,375);g.fillText(p.titles.slice(1).join(' '),275,53,424);g.font='bold 11px "TH SarabunIT๙","Noto Sans Thai",sans-serif';g.fillText(p.num,529,15,106);
@@ -1488,6 +1516,217 @@ click('shrinkDirect',()=>$('directFile').click());$('directFile').onchange=e=>{l
  task('บีบอัดเอกสาร…',async()=>{if(/\.docx$/i.test(f.name)){await reduceFile(f,f.name,({1000:.45,1400:.65,1800:.82})[$('cutQuality').value]);$('doneCut').textContent=receipt;return}
  let src=await pdfSource(f);try{await deliverCut(Array.from({length:src.count},(_,i)=>({src,i,angle:0})),'small',f)}finally{await src.pdf.destroy()}})
 };
+
+;(()=>{
+const f=k=>$('fb'+k),on=(k,fn)=>f(k).onclick=fn,blank=()=>({key:keys[0],no:'',text:'',br:false}),freshB=()=>({Name:'',School:'',Intro:'',Sign:'',rows:[]});
+let data,sel=0,view=0,layout=[],historyB=[],storeKey,scheduled;
+const topic=k=>pack.topics[k]?.title||'โปรดเลือกหัวข้อ',row=()=>data.rows[sel],meta=['Name','School','Intro','Sign'];
+const titles=['แบบรายงาน ข.','แบบบันทึกข้อมูลคุณลักษณะพื้นฐานและกิจกรรม/ผลงานดีเด่น','ของนักเรียน/นักศึกษา เพื่อรับรางวัลพระราชทาน','(สถานศึกษาเป็นผู้เสนอข้อมูล)'],heads=['คุณลักษณะพื้นฐานและกิจกรรม/ผลงานดีเด่น','หลักฐานและหรือกรณีตัวอย่าง'];
+function saveB(){try{localStorage.setItem(storeKey,JSON.stringify(data));f('Save').textContent='บันทึกแล้ว · '+bookName}catch{f('Save').textContent='บันทึกไม่ได้ โปรดดาวน์โหลดก่อนปิด'}}
+function remember(){historyB.push([JSON.stringify(data),sel]);if(historyB.length>18)historyB.shift();f('Undo').disabled=false}
+function labels(){f('List').replaceChildren(...data.rows.map((r,i)=>new Option(thai(i+1)+' · '+(r.key?thai(r.key):'ตรวจหัวข้อ')+' · '+(r.no?'เลข '+thai(r.no)+' · ':'')+r.text.slice(0,38),i)));f('List').selectedIndex=sel}
+function refresh(){
+ sel=Math.max(0,Math.min(sel,data.rows.length-1));labels();for(let k of meta)f(k).value=data[k];
+ f('Fields').hidden=!row();f('List').hidden=!row();f('Undo').disabled=!historyB.length;
+ if(row()){f('Key').value=row().key;f('No').value=row().no;f('Text').value=row().text;f('Break').checked=row().br;f('Up').disabled=!sel;f('Down').disabled=sel===data.rows.length-1}
+ update()
+}
+function update(){saveB();clearTimeout(scheduled);scheduled=setTimeout(()=>repage(true),110)}
+function loadRows(rows,info){
+ if(!rows.length)return alert('ไม่พบคำบรรยายใต้รูปหรือหลักฐานในไฟล์นี้');
+ if(data.rows.length&&!confirm('แทนที่รายการรายงานเดิมด้วย '+rows.length+' รายการ? ย้อนกลับได้ก่อนปิดหน้ารายงาน'))return;
+ remember();if(!info&&(data.Name||data.Sign||data.Intro)){
+ if(!confirm('ใช้ชื่อ ข้อความนำ และรายชื่อผู้ลงนามเดิมกับผลงานชุดนี้หรือไม่? กดยกเลิกเพื่อล้างข้อมูลบุคคลเดิม'))data.Name=data.Sign=data.Intro='';
+ f('Info').open=true
+ }
+ if(info){Object.assign(data,info);f('Info').open=true}data.rows=rows;sel=view=0;refresh()
+}
+function fromPages(arr,local,num=1){
+ return arr.flatMap((p,i)=>p.caption?.trim()?[{key:p.unknown?'':p.key,no:thai(local?numberOf(p):p.no||Number(numeric(num))+i),text:p.caption.trim(),br:false}]:[])
+}
+click('goformB',()=>{
+ storeKey='lukwa.formB.v1.'+current;historyB=[];sel=view=0;
+ try{data=JSON.parse(localStorage.getItem(storeKey))||freshB()}catch{data=freshB()}
+ f('Key').replaceChildren(new Option('เลือกหัวข้อ',''),...keys.map(k=>new Option(topic(k),k)));
+ $('formB').showModal();refresh();repage(true)
+});
+on('Close',()=>$('formB').close());on('Book',()=>loadRows(fromPages(pages,true)));
+on('Import',()=>f('File').click());
+f('File').onchange=async e=>{
+ let file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+ f('Note').textContent='กำลังอ่าน '+file.name;f('Fields').parentElement.inert=true;f('Word').disabled=f('Lock').disabled=f('Pdf').disabled=true;
+ let entries=await rawParts(file),xml=await (await entries.get('word/document.xml')()).text(),d=new DOMParser().parseFromString(xml,'application/xml'),all=(x,k)=>Array.from(x.getElementsByTagNameNS('*',k)),txt=x=>all(x,'t').map(t=>t.textContent).join('').trim(),body=all(d,'body')[0];
+ if(txt(body).includes('แบบรายงาน ข.')&&txt(body).includes(heads[1])){
+ let paras=[...body.children].filter(x=>x.localName==='p').map(txt).filter(Boolean),info={Name:paras.find(s=>/^ชื่อ(?!สถานศึกษา)/.test(s))||'',School:paras.find(s=>s.startsWith('ชื่อสถานศึกษา'))||'',Sign:paras.filter(s=>s.startsWith('(')&&!s.includes('สถานศึกษาเป็น')).flatMap(s=>[...s.matchAll(/\(([^)]+)\)/g)].map(m=>m[1])).join('\n'),Intro:''},rows=[];
+ for(let [n,t] of all(body,'tbl').entries()){
+ let cells=all(t,'tc');if(cells.length!==4)continue;
+ let left=all(cells[2],'p').map(txt).filter(Boolean),options=[...new Set(left.map(findKey).filter(Boolean))],idx=0;
+ if(!n&&left[0]&&!findKey(left[0])&&!/^[๐-๙0-9]/.test(left[0]))info.Intro=left[0];
+ let lines=all(cells[3],'p').map(txt),buf=[];
+ function flush(no){if(!buf.length)return;rows.push({key:options[idx]||'',no,text:buf.join('\n'),br:false});buf=[]}
+ for(let [lineNo,s] of lines.entries()){
+ if(/^[-•]$/.test(s))continue;
+ if(!s){if((options.length!==2||lines.filter(t=>!t).length<=1||!lines.slice(lineNo+1).some((t,j)=>!t&&lines.slice(lineNo+2+j).some(Boolean)))&&!buf.length&&idx+1<options.length&&rows.at(-1)?.key===options[idx])idx++;continue}
+ let m=s.match(/\(\s*เอกสารหมายเลข\s*([^)]*)\)/);
+ if(m)s=s.replace(m[0],'').trim();if(s)buf.push(s);if(m)flush(m[1].trim())
+ }flush('')
+ }
+ loadRows(rows,info)
+ }else{
+ let tables=all(body,'tbl'),sections=all(body,'sectPr');
+ if(tables.length&&tables.length===sections.length&&sections.every(x=>all(x,'headerReference').length)){
+ let rel=new DOMParser().parseFromString(await (await entries.get('word/_rels/document.xml.rels')()).text(),'application/xml'),map=new Map(all(rel,'Relationship').map(x=>[x.getAttribute('Id'),x.getAttribute('Target')])),items=[];
+ for(let [i,t] of tables.entries()){
+ let target=map.get(all(sections[i],'headerReference')[0].getAttribute('r:id')),h=new DOMParser().parseFromString(await (await entries.get('word/'+target)()).text(),'application/xml');
+ items.push({...headerData(all(h,'p').map(txt)),caption:txt(t.nextElementSibling).replace(/^[-•]\s*/,'')})
+ }
+ loadRows(fromPages(items,false));return
+ }
+ let floating=await floatingPortfolio(file,entries,xml);
+ if(floating?.formRows)loadRows(fromPages(floating.formRows,false));
+ else{let r=await readWord(file);loadRows(fromPages(r.arr,false,r.num||1))}
+ }
+ }catch(err){console.error(err);alert('อ่านไม่ได้ กรุณาใช้พอร์ตหรือแบบรายงาน ข. นามสกุล .docx')}finally{f('Fields').parentElement.inert=false;repage(true)}
+};
+for(let k of [...meta,'Key','No','Text','Break']){
+ f(k).onfocus=remember;f(k).oninput=()=>{if(meta.includes(k))data[k]=f(k).value;else{row()[k==='Break'?'br':k.toLowerCase()]=k==='Break'?f(k).checked:f(k).value;labels()}update()}
+}
+f('List').onchange=()=>{sel=f('List').selectedIndex;refresh()};
+on('Add',()=>{remember();let k=row()?.key||keys[0];sel=row()?sel+1:0;data.rows.splice(sel,0,{...blank(),key:k});refresh();f('Text').focus()});
+on('Delete',()=>{remember();data.rows.splice(sel,1);refresh()});
+on('Undo',()=>{if(!historyB.length)return;let [s,i]=historyB.pop();sel=i;data=JSON.parse(s);refresh()});
+for(let [k,delta] of [['Up',-1],['Down',1]])on(k,()=>{remember();data.rows.splice(sel+delta,0,data.rows.splice(sel,1)[0]);sel+=delta;refresh()});
+on('Sort',()=>{remember();let r=row();data.rows.sort((a,b)=>keys.indexOf(a.key)-keys.indexOf(b.key));sel=data.rows.indexOf(r);refresh()});
+const measure=document.createElement('canvas').getContext('2d'),segment=new Intl.Segmenter('th',{granularity:'word'}),letters=new Intl.Segmenter('th',{granularity:'grapheme'});
+function font(bold=false){
+ let test='รายงานAbc';measure.font='16px monospace';let def=measure.measureText(test).width;
+ for(let family of ['TH SarabunIT๙','TH SarabunPSK','TH Sarabun New']){measure.font='16px "'+family+'",monospace';if(measure.measureText(test).width!==def)return (bold?'bold ':'')+'16px "'+family+'"'}
+ return (bold?'bold ':'')+'16px "Noto Sans Thai","Leelawadee UI",sans-serif'
+}
+let normal=font(),strong=font(true);
+function wrap(s,max=205,bold=false){
+ measure.font=bold?strong:normal;
+ let result=[],wide=s=>measure.measureText(s).width>max*.91;
+ for(let para of thai(s).split(/\r?\n/)){
+ let line='';
+ for(let {segment:w} of segment.segment(para.replace(/\s+/g,' ').trim())){
+ if(wide(line+w)&&line){result.push(line.trimEnd());line=''}
+ if(!line)w=w.trimStart();
+ if(wide(w)){for(let {segment:c} of letters.segment(w)){if(line&&wide(line+c)){result.push(line);line=''}line+=c}}else line+=w
+ }
+ result.push(line.trimEnd())
+ }return result
+}
+function repage(follow){
+ let info=titles.flatMap((t,i)=>wrap(t,475,true).map(text=>({text,b:true,align:i?'center':'right'})));
+ for(let s of [data.Name||'ชื่อ ……………………… นามสกุล ……………………… กำลังศึกษาอยู่ชั้น ……………',data.School||'ชื่อสถานศึกษา ……………………… อำเภอ ……………………… จังหวัด ………………………'])info.push(...wrap(s,461).map(text=>({text})));
+ layout=[];let pg;
+ function next(){let top=layout.length?[]:info;pg={top,blocks:[],room:Math.max(1,34-top.length),start:34-top.length};layout.push(pg)}
+ next();
+ let prev='',bad=0,missing=0;
+ for(let [i,r] of data.rows.entries()){
+ if(!r.key||!r.text.trim())bad++;if(!r.no.trim())missing++;
+ if(r.br&&pg.blocks.length)next();
+ let right=wrap(r.text.trim()||'…').map(text=>({text}));
+ if(r.no.trim())right.push(...wrap('(เอกสารหมายเลข '+r.no.trim()+')',201,true).map(text=>({text,b:true})));
+ let cont=false;
+ while(right.length){
+ let left=[],first=!pg.blocks.length;
+ if(!i&&!cont&&data.Intro.trim())left.push(...wrap(data.Intro,203).map(text=>({text})));
+ if(first||prev!==r.key||cont){
+ if(r.key&&(!i||first||pack.topics[prev]?.group!==pack.topics[r.key].group)){
+ if(r.key.startsWith('1.')&&!i&&!cont)left.push({text:'๑. คุณลักษณะพื้นฐาน',b:true});
+ left.push(...wrap(pack.topics[r.key].group,205,true).map(text=>({text,b:true})))}
+ left.push(...wrap(topic(r.key)+(cont||first&&prev===r.key?' (ต่อ)':''),205).map(text=>({text})))
+ }
+ if(!first&&Math.max(right.length,left.length)>pg.room){next();continue}
+ let count=Math.min(right.length,pg.room);
+ if(count===right.length-1&&count>2)count--;
+ let part=right.splice(0,count),height=Math.max(left.length,part.length);
+ pg.blocks.push({i,left,right:part,height});pg.room-=height+1;
+ if(right.length){next();cont=true}
+ }
+ prev=r.key
+ }
+ let names=data.Sign.split('\n').map(s=>s.trim()).filter(Boolean);
+ if(names.length){
+ let rows=[];for(let j=0;j<names.length;j+=j===0?1:2){
+ let pair=j?[names[j],names[j+1]]:['',names[j]];
+ let pairLines=pair.map((n,k)=>n?['ลงชื่อ…………………………'+(!j?'ประธาน':j+k===names.length-1?'อนุกรรมการและเลขานุการ':'อนุกรรมการ'),'('+n+')'].flatMap(s=>wrap(s,203).map(text=>({text,align:'center'}))):[]);
+ rows.push({left:pairLines[0],right:pairLines[1],height:Math.max(...pairLines.map(a=>a.length))+2})
+ }
+ let total=rows.reduce((n,x)=>n+x.height,0);if(total>pg.room)next();
+ for(let r of rows){if(r.height>pg.room)next();(pg.sign??=[]).push(r);pg.room-=r.height}
+ }
+ if(follow)view=Math.max(0,layout.findIndex(p=>p.blocks.some(x=>x.i===sel)));
+ view=Math.min(view,layout.length-1);
+ let over=layout.some(p=>p.room< -1||p.start<4);f('Pin').disabled=!data.rows.length;f('Flow').disabled=!data.rows.some(r=>r.br);
+ f('Note').textContent=[over?'ข้อความส่วนหัวหรือข้อมูลผู้ลงนามยาวเกินไป กรุณาย่อก่อนส่งออก':'',bad?'ตรวจหัวข้อหรือข้อความ '+bad+' รายการ':'',missing?'ยังไม่มีเลขเอกสาร '+missing+' รายการ':'',!data.rows.length?'เลือกดึงคำบรรยาย นำเข้า Word หรือเพิ่มผลงานแรก':''].filter(Boolean).join(' · ');
+ f('Lock').disabled=f('Pdf').disabled=f('Word').disabled=!!(over||bad||!data.rows.length);
+ preview()
+}
+function draw(c,idx,scale){
+ c.width=Math.round(595.28*scale);c.height=Math.round(841.89*scale);let g=c.getContext('2d');g.scale(scale,scale);g.fillStyle='white';g.fillRect(0,0,596,842);g.fillStyle='#111';g.lineWidth=1.1;g.textBaseline='middle';
+ let pg=layout[idx],y=43;
+ function put(line,x,top,w){let a=line.align||'left';g.textAlign=a;g.font=line.b?strong:normal;g.fillText(line.text,x+(a==='center'?w/2:a==='right'?w:0),top+9.5,w)}
+ for(let l of pg.top){put(l,85,y,454);y+=19}
+ if(pg.blocks.length||!data.rows.length){
+ let h=Math.max(2,pg.blocks.reduce((a,b)=>a+b.height+1,0))*19+64;
+ g.strokeRect(85,y,454,h);g.beginPath();g.moveTo(312,y);g.lineTo(312,y+h);g.moveTo(85,y+60);g.lineTo(539,y+60);g.stroke();
+ heads.forEach((s,k)=>{let lines=wrap(s,208,true);lines.forEach((text,j)=>put({text,b:true,align:'center'},91+k*227,y+1+(3-lines.length)*9.5+j*19,215))});y+=63
+ }
+ for(let block of [...pg.blocks,...(pg.sign||[])]){
+ for(let [k,arr] of [block.left,block.right].entries())arr.forEach((l,j)=>put(l,91+k*227,y+j*19,215));
+ y+=19*(block.height+(block.i!=null?1:0))
+ }
+}
+function preview(){f('Page').textContent='หน้า '+thai(view+1)+' / '+thai(layout.length)+' · '+thai(data.rows.length)+' รายการ';f('Prev').disabled=!view;f('Next').disabled=view===layout.length-1;draw(f('Paper'),view,2)}
+on('Pin',()=>{repage(false);remember();for(let j=1;j<layout.length;j++){let first=layout[j].blocks[0];if(first&&first.i!==layout[j-1].blocks.at(-1)?.i)data.rows[first.i].br=true}refresh()});
+on('Flow',()=>{remember();for(let r of data.rows)r.br=false;refresh()});
+on('Prev',()=>{view--;preview()});on('Next',()=>{view++;preview()});
+async function outputB(pdf){
+ clearTimeout(scheduled);repage(false);if(f('Word').disabled)return;
+ if(data.rows.some(r=>!r.no.trim())&&!confirm('บางรายการไม่มีเลขเอกสาร ส่งออกต่อหรือไม่?'))return;
+ f('Lock').disabled=f('Word').disabled=f('Pdf').disabled=true;
+ try{
+ if(pdf==='lock'){
+ let word=cutWord(),c=document.createElement('canvas');
+ for(let j=0;j<layout.length;j++){draw(c,j,3);word.add(j+1,595.28,841.89,new Uint8Array(await (await jpegCut(c,.96)).arrayBuffer()))}
+ download(await word.finish(),'Report-B-fixed.docx')
+ }else if(pdf){
+ let {PDFDocument}=await getLib(),out=await PDFDocument.create(),c=document.createElement('canvas');
+ for(let j=0;j<layout.length;j++){f('Note').textContent='สร้าง PDF หน้า '+(j+1)+' / '+layout.length;draw(c,j,3);let img=await out.embedJpg(await (await jpegCut(c,.96)).arrayBuffer());out.addPage([595.28,841.89]).drawImage(img,{x:0,y:0,width:595.28,height:841.89})}
+ download(new Blob([await out.save()],{type:'application/pdf'}),'Report-B.pdf')
+ }else download(reportWord(),'Report-B.docx')
+ }catch(e){console.error(e);alert('ส่งออกไม่สำเร็จ '+e.message)}finally{repage(false)}
+}
+on('Lock',()=>outputB('lock'));on('Pdf',()=>outputB(true));on('Word',()=>outputB(false));
+function reportWord(){
+ let files={},body='',mark=0;
+ const p=(l={},br=false,h=380)=>'<w:p><w:pPr>'+(br?'<w:pageBreakBefore/>':'')+'<w:widowControl w:val="0"/><w:snapToGrid w:val="0"/><w:spacing w:before="0" w:after="0" w:line="'+h+'" w:lineRule="exact"/><w:jc w:val="'+(l.align||'left')+'"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="TH SarabunIT๙" w:hAnsi="TH SarabunIT๙" w:cs="TH SarabunIT๙" w:eastAsia="TH SarabunIT๙"/>'+(l.b?'<w:b/><w:bCs/>':'')+'<w:sz w:val="32"/><w:szCs w:val="32"/><w:cs/></w:rPr><w:t xml:space="preserve">'+esc(l.text||'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</w:t></w:r></w:p>';
+ function table(rows,grid){
+ let borders=['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="'+(grid?'single':'nil')+'" w:sz="6" w:color="000000"/>').join('');
+ return '<w:tbl><w:tblPr><w:tblW w:w="9070" w:type="dxa"/><w:tblBorders>'+borders+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="4535"/><w:gridCol w:w="4535"/></w:tblGrid>'+rows.map(({a,b,h})=>'<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+h+'" w:hRule="atLeast"/></w:trPr>'+[a,b].map(s=>'<w:tc><w:tcPr><w:tcW w:w="4535" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>'+s+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'
+ }
+ for(let [i,pg] of layout.entries()){
+ if(i)body+=p({},true,20);
+ for(let l of pg.top)body+=p(l);
+ if(pg.blocks.length){
+ let [a,b]=heads.map(s=>wrap(s,208,true).map(text=>p({text,b:true,align:'center'})).join('')),left='',right='',n=0;
+ for(let bl of pg.blocks){let h=bl.height+1;n+=h;
+ left+=Array.from({length:h},(_,j)=>p(bl.left[j])).join('');
+ right+=Array.from({length:h},(_,j)=>p(bl.right[j])).join('')}
+ body+=table([{a,b,h:1200},{a:left,b:right,h:n*380}],true)
+ }
+ if(pg.sign){body+=p({},false,30);body+=table(pg.sign.map(bl=>({a:bl.left.map(l=>p(l)).join('')||p(),b:bl.right.map(l=>p(l)).join('')||p(),h:bl.height*380})),false)}
+ }
+ files['word/document.xml']=enc.encode('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+body+p({},false,20)+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="851" w:left="1701" w:right="1134" w:bottom="1134" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>');
+ files['[Content_Types].xml']=enc.encode('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ files['_rels/.rels']=enc.encode('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ files['word/_rels/document.xml.rels']=enc.encode('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>');return zip(files)
+}
+})();
 
 const startup=start();
 startup.then(()=>goScreen('home'));
