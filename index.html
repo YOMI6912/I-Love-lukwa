@@ -1036,6 +1036,72 @@ async function reduceFile(file,name,qOverride){
 }
 click('gotools',()=>{omit.clear();receipt='';goScreen('tools')});
 
+async function floatingPortfolio(file,entries,xml){
+ if(!xml.includes('txbxContent')||!xml.includes('anchor'))return;
+ const parse=s=>new DOMParser().parseFromString(s,'application/xml'),all=(x,n)=>Array.from(x.getElementsByTagNameNS('*',n)),one=(x,n)=>all(x,n)[0],txt=x=>all(x,'t').map(t=>t.textContent).join('').trim(),d=parse(xml);
+ for(let f of all(d,'Fallback'))if(one(f.parentNode,'Choice'))f.remove();
+ let body=one(d,'body');if(!body)return;
+ let ps=Array.from(body.children),starts=[];
+ const dim=a=>['cx','cy'].map(k=>Number(one(a,'extent')?.getAttribute(k))/12700);
+ for(let [j,p] of ps.entries()){
+ let header=all(p,'txbxContent').some(t=>/เอกสารหมายเลข|^[๑1๒2][.]/.test(txt(t).replace(/\s+/g,'')));
+ if(header&&(!starts.length||j-starts.at(-1)>3))starts.push(j)
+ }
+ if(!starts.length||!all(body,'txbxContent').some(t=>txt(t).replace(/\s+/g,'').includes('เอกสารหมายเลข'))||!all(body,'anchor').some(a=>one(a,'txbxContent')&&one(a,'blip')))return;
+ const rel=parse(await (await entries.get('word/_rels/document.xml.rels')()).text()),map=new Map(all(rel,'Relationship').map(r=>[r.getAttribute('Id'),r.getAttribute('Target')]));
+ const items=starts.map((start,i)=>{
+ let lines=[],frames=[],caps=[];
+ for(let [row,p] of ps.slice(start,starts[i+1]).entries()){
+ for(let a of all(p,'anchor')){
+ let [w,h]=dim(a);if(h<100){if(row<4)for(let box of all(a,'txbxContent'))for(let t of all(box,'p'))if(txt(t))lines.push(txt(t));continue}
+ let x=one(a,'positionH')?.firstElementChild?.textContent;
+ let shapes=all(a,'blip').map(pic=>{
+ let root=pic.closest('pic')||pic.parentElement.parentElement.parentElement,rot=+(one(root,'xfrm')?.getAttribute('rot')||0)/60000,clip=one(root,'srcRect'),target=map.get(pic.getAttribute('r:embed'));
+ let pos=pic.parentElement;while(pos&&pos!==a&&pos.localName!=='inline')pos=pos.parentElement;
+ let [iw,ih]=dim(pos||a);if(Math.round(rot/90)%2)[iw,ih]=[ih,iw];
+ return {target,rot,iw,ih,crop:['l','t','r','b'].map(k=>Number(clip?.getAttribute(k)||0)/100000)}
+ });
+ if(!shapes.length&&!one(a,'txbxContent'))continue;
+ frames.push({row,w,h,x:x==='center'?(595-w)/2:x==='right'?524-w:85+(Number(x)||0)/12700,shapes})
+ }
+ let text=all(p,'t').filter(t=>!t.closest('txbxContent')&&!all(p,'txbxContent').some(x=>x.contains(t))).map(t=>t.textContent).join('').trim();
+ if(text)caps.push(text)
+ }
+ let num=lines.find(t=>t.replace(/\s+/g,'').includes('เอกสารหมายเลข'))||'',titles=lines.filter(t=>!t.replace(/\s+/g,'').includes('เอกสารหมายเลข'));
+ return {num,titles,frames,caption:caps.join(' ').replace(/^[-•]\s*/,'')}
+ });
+ return {file,count:items.length,legacy:true,async draw(i,max){
+ const p=items[i],c=cutCanvas(595.276*max/841.89,max),g=c.getContext('2d');g.scale(c.width/595.276,c.height/841.89);drawBands(g,originalStyle);
+ g.fillStyle='white';g.textAlign='center';g.textBaseline='middle';g.font='bold 16px "TH SarabunPSK","Noto Sans Thai",sans-serif';
+ g.fillText(p.titles[0]||'',275,23,375);g.fillText(p.titles.slice(1).join(' '),275,53,424);g.font='bold 11px "TH SarabunIT๙","Noto Sans Thai",sans-serif';g.fillText(p.num,529,15,106);
+ let layout=captionPlan({caption:p.caption,compact:false}),lineH=layout.lines.length>=6?16:18,limit=765-(p.caption?lineH*layout.lines.length+14:0);
+ let groups=[];for(let f of p.frames){if(groups.at(-1)?.row!==f.row)groups.push({row:f.row,h:f.h,list:[]});let row=groups.at(-1);row.h=Math.max(row.h,f.h);row.list.push(f)}
+ let sum=groups.reduce((s,t)=>s+t.h,0),gap=Math.max(0,groups.length-1)*11;
+ let y=Math.max(83,Math.min(groups.length===1&&sum<490?164:groups[0]?.row<=2?113:116,limit-sum-gap));
+ let ratio=Math.min(1,(limit-y-gap)/Math.max(1,sum));
+ if(ratio<=0||layout.lines.length>12)throw Error('หน้า '+(i+1)+' ซับซ้อนเกินไป โปรดนำเข้า PDF จาก Word');
+ for(let row of groups){
+ for(let f of row.list){
+ let x=Math.max(2,Math.min(593-f.w,f.x)),w=f.w,h=f.h*ratio;
+ g.save();g.beginPath();g.rect(x,y,w,h);g.clip();let left=x;
+ for(let s of f.shapes){
+ let get=entries.get('word/'+s.target)||entries.get(String(s.target).replace(/^\//,''));if(!get)throw Error('ไม่พบรูปในหน้า '+(i+1));
+ let im=await loadImg(await get()),[l,t,r,b]=s.crop,ww=im.width,hh=im.height;
+ let slot=w*s.iw/f.shapes.reduce((n,a)=>n+a.iw,0),scale=Math.min(slot/s.iw,h/s.ih,1),dw=s.iw*scale,dh=s.ih*scale;
+ g.save();g.translate(left+slot/2,y+dh/2+Math.min(3,(h-dh)/2));g.rotate(s.rot*Math.PI/180);
+ if(Math.round(s.rot/90)%2)[dw,dh]=[dh,dw];
+ g.drawImage(im,l*ww,t*hh,(1-l-r)*ww,(1-t-b)*hh,-dw/2,-dh/2,dw,dh);g.restore();im.src='';left+=slot
+ }
+ g.restore();g.strokeStyle='black';g.lineWidth=1.25;g.strokeRect(x,y,w,h)
+ }
+ y+=row.h*ratio+11
+ }
+ if(p.caption){g.fillStyle='#111';g.font=layout.font;g.textAlign='left';g.textBaseline='alphabetic';let x=layout.wide?61:105;
+ y=Math.min(764-layout.lines.length*lineH,y+12);g.fillText('-',x-18,y+13);
+ layout.lines.forEach((line,j)=>g.fillText(line,x,y+13+j*lineH,layout.wide?474:413))}
+ return c
+ }}
+}
 let libReady,cutItems=[],serial=0,dragPage;
 async function getLib(){
  if(!libReady)libReady=(async()=>{
@@ -1056,6 +1122,7 @@ const jpegCut=(c,q=.93)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('ส�
 async function wordSource(file){
  let entries=await rawParts(file);if(!entries.has('word/document.xml'))throw Error('เปิด Word ไม่ได้');
  let xml=await (await entries.get('word/document.xml')()).text();
+ let floating=await floatingPortfolio(file,entries,xml);if(floating)return floating;
  if(xml.includes('รูปภาพ 1')&&xml.includes('รูปภาพ 2')&&xml.includes('w:sectPr')){
  let r=await readWord(file);
  if(!r.generic&&r.arr.every(p=>!p.unknown))return {file,rec:r,count:r.arr.length,async draw(i,max){
@@ -1106,7 +1173,7 @@ async function addFilesCut(files){
  for(let i=0;i<src.count;i++){progress(f.name+' · '+(i+1)+' / '+src.count);let c=await src.draw(i,240);batch.push({i,src,on:true,angle:0,thumb:c.toDataURL('image/jpeg',.78)});c.width=1}
  for(let t of batch)cutItems.push({...t,id:++serial})
  }catch(e){console.error(e);src?.pdf?.destroy();issues.push(f.name+' • '+e.message)}}
- showCards();$('doneCut').textContent=issues.join('\n');if(issues.length)panel('บางไฟล์เปิดไม่ได้','<p>'+esc(issues.join(' • '))+'</p>ลองใช้ PDF ที่ไม่มีรหัสผ่าน')
+ showCards();$('doneCut').textContent=issues.join('\n');if(cutItems.some(p=>p.src.legacy))$('doneCut').textContent+=' ตรวจพบพอร์ต Word แบบกล่องลอย • จัดหน้าโดยประมาณ โปรดตรวจภาพก่อนส่งออก หากต้องการตำแหน่งตรงกับ Word ให้ใช้ PDF';if(issues.length)panel('บางไฟล์เปิดไม่ได้','<p>'+esc(issues.join(' • '))+'</p>ลองใช้ PDF ที่ไม่มีรหัสผ่าน')
 }
 function cutWord(){let files={},doc='',rels='',sect='';
  files['[Content_Types].xml']=enc.encode('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
