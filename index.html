@@ -20,15 +20,16 @@
 @media(max-width:720px){#home .qbar{grid-template-columns:1fr 1fr;gap:7px}.qbar button{padding:10px}.lh{padding:15px}.ltabs small{font-size:11px}.lp .piece button{padding:5px}.lh>div{min-width:0}.piece span{min-width:0}}
 #cut{max-width:1220px;margin:auto;padding:20px 18px 90px}#cut h1{margin:4px 0;font-size:25px}#addDocs{color:#52349c;background:white}#dropDocs{text-align:center;cursor:pointer}#docCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}.pageBox{background:#f6f5fa;border:2px solid #ece9f3;padding:8px;border-radius:13px;min-width:0}.pageBox.chosen{border-color:#a995e5;background:#f6f2ff}.pageBox img{display:block;width:100%;height:178px;object-fit:contain;cursor:zoom-in;margin:7px 0}.pageBox label,.pageBox footer{display:flex;align-items:center;justify-content:space-between;gap:3px;cursor:pointer}.pageBox b{background:#5437ac;color:white;border-radius:5px;padding:2px 7px}.pageBox small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pageBox button{padding:4px 10px}.pageBox input{width:19px;height:19px;accent-color:#5437ac}#doneCut{font-weight:bold;color:#126454;white-space:pre-wrap;overflow-wrap:anywhere}#cut hr{border:0;border-top:1px solid #e8e4f1;margin:18px 0}#cut .side{position:static}#menu #gocut{background:#dbf5ef;color:#145a50}#menu #gocut.sel{background:#11685c;color:white}#cut .side small{display:block}#cutRange{padding:10px}#cut .full{width:100%}#cut .row{flex-wrap:wrap}#cut .lgrid{grid-template-columns:minmax(0,2fr) minmax(290px,1fr)}@media(max-width:820px){#cut{padding:10px}#cut .lgrid{grid-template-columns:1fr}#docCards{grid-template-columns:1fr 1fr;gap:6px}.pageBox img{height:140px}#cut .side{grid-row:1}#cut .lp:first-child{display:contents}#dropDocs{grid-row:1}#cut .lp.side{grid-row:auto}}
 .pageBox .removeOne{width:100%;margin-top:6px;font-size:13px;padding:4px;background:white}.pageBox footer button{padding:5px 8px}#cut small{overflow-wrap:anywhere}
+.wholeItem{display:flex;gap:6px;align-items:center;border-bottom:1px solid #e6e2f4;padding:10px 0}.wholeItem span{flex:1;overflow-wrap:anywhere}.wholeItem button{padding:7px 12px}#wholeList{max-height:48vh;overflow:auto}#cut .lh{flex-wrap:wrap;gap:10px}
 </style>
 <article>
 <header><b class="brand row" id="brand" title="กลับไปหน้าภาพรวม"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffacc2"/><path d="M18 28L7 17C0 7 13 3 18 11C23 3 36 7 29 17Z" fill="#542544"/></svg><span>I Love <i>lukwa</i></span></b><select id="books" aria-label="เลือกเล่ม"></select><button id="library" data-icon="book">จัดการเล่ม</button>
 <span id="sync" class="grow" role="status">กำลังเปิดงาน…</span><button id="recover" data-icon="undo">กู้คืน</button><button id="check" data-icon="check">ตรวจงาน</button><button class="primary" id="export" data-icon="download">ส่งออก</button></header>
 <div id="menu"><button id="gohome">ภาพรวม</button><button id="gotodo">เช็กลิสต์</button><button id="goedit">แก้ไขเอกสาร</button><button id="gocut">ตัดและรวมหน้า</button><button id="gotools">แยก · บีบอัด · รวมเล่ม</button><button id="openFiles">นำเข้าไฟล์</button><button id="themes">หัว–ท้าย / สี</button><button id="find">ค้นหาและแทนที่</button><button id="organize">จัดระเบียบทั้งเล่ม</button></div><section hidden id="cut">
-<div class="lh"><div><small>I LOVE LUKWA &nbsp; / &nbsp; จัดการเอกสาร</small><h1>ตัดหน้าและรวมไฟล์</h1>จัดหน้าข้ามไฟล์ได้โดยไม่แก้ต้นฉบับ</div><button id="addDocs">＋ เพิ่มไฟล์</button></div>
+<div class="lh"><div><small>I LOVE LUKWA &nbsp; / &nbsp; จัดการเอกสาร</small><h1>ตัดหน้าและรวมไฟล์</h1>จัดหน้าข้ามไฟล์ได้โดยไม่แก้ต้นฉบับ</div><div class="row"><button id="wholeWord" class="primary">รวม Word ทั้งไฟล์</button><input type="file" multiple hidden accept=".docx" id="wholePicker"><button id="addDocs">＋ เพิ่มไฟล์เพื่อตัดหน้า</button></div></div>
 <input hidden multiple type="file" id="pickedDocs" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.txt">
 <div class="lgrid"><div class="lp">
-<div id="dropDocs" class="drop" role="button" tabindex="0">ลากไฟล์มาวาง หรือคลิกเลือกหลายไฟล์<br><small>PDF · Word (.docx) · JPG · PNG · WebP · TXT</small></div>
+<div id="dropDocs" class="drop" role="button" tabindex="0">ลากไฟล์มาวาง หรือคลิกเลือกหลายไฟล์ · รวม Word ได้โดยตรง<br><small>PDF · Word (.docx) · JPG · PNG · WebP · TXT</small></div>
 <p><small>เอกสารอื่น เช่น Excel และ PowerPoint ให้ส่งออกเป็น PDF ก่อน • Word อาจแบ่งหน้าต่างจากเครื่องเดิม โปรดตรวจภาพตัวอย่าง</small></p>
 <div class="row"><button id="allDocs">เลือกทั้งหมด</button><button id="noneDocs">ไม่เลือกเลย</button><button id="restoreDocs">คืนลำดับเดิม</button><button id="deleteCut" class="danger" disabled>ลบหน้าที่เลือก</button><button id="undoCut" disabled>↶ คืนหน้าที่ลบ</button><button id="clearDocs" class="danger">ล้างรายการ</button></div>
 <div id="docCards"></div>
@@ -37,9 +38,9 @@
 <label>ระบุหน้าและลำดับรวม<input class="full" id="cutRange" placeholder="เช่น 1-3, 7, 5"></label>
 <small>ใช้เลขมุมบนซ้ายของภาพ ย้ายหน้าได้ด้วยลูกศรหรือลากวาง</small>
 <button id="useRange" class="full">ใช้ช่วงหน้าที่ระบุ</button>
-<label>รูปแบบไฟล์<select id="cutFormat"><option value="native">Word · คงรูปและข้อความเดิม (ไฟล์เดียว)</option><option value="pdf">PDF · คงหน้าต้นฉบับ PDF</option><option value="docx">Word · ภาพเต็มหน้า</option><option value="editable">Word · พอร์ตแก้ไขได้</option></select></label>
+<label>รูปแบบไฟล์<select id="cutFormat"><option value="native">Word · รวมหลายไฟล์ · คงต้นฉบับ แก้ไขได้</option><option value="pdf">PDF · คงหน้าต้นฉบับ PDF</option><option value="docx">Word · ภาพเต็มหน้า</option><option value="editable">Word · พอร์ตแก้ไขได้</option></select></label>
 <button class="full primary" id="cutOut">ดาวน์โหลดหน้าที่เลือก</button>
-<small><b>Word คงต้นฉบับ</b> ใช้กับพอร์ตหรือเอกสารที่แบ่งหน้าชัดเจนในไฟล์เดียว ไม่หมุนหน้า ภาพตัวอย่างเป็นค่าประมาณ ตรวจใน Word หลังดาวน์โหลด<br><b>ต้องการตำแหน่งตรงทุกจุด?</b> บันทึกแต่ละไฟล์จาก Word เป็น PDF แล้วนำมารวมแบบ PDF หรือเลือก Word ภาพเต็มหน้าเพื่อวางภาพคงที่ (แก้ข้อความไม่ได้)<br>พอร์ตแก้ไขได้ใช้กับไฟล์จากเว็บนี้ โดยใช้ธีมและฟอนต์ไฟล์แรก</small>
+<small><b>Word คงต้นฉบับ</b> เลือก .docx หลายไฟล์ได้โดยตรง ไม่ต้องแปลงก่อน รวมทั้งไฟล์ได้ หรือตัดเฉพาะหน้าที่มีขอบเขตชัดเจน ไม่รองรับการหมุนหน้า รูปและข้อความเดิมยังแก้ไขได้ โปรดเปิดตรวจใน Word ที่มีฟอนต์ต้นฉบับ<br><b>ต้องการตำแหน่งตรงทุกจุด?</b> บันทึกแต่ละไฟล์จาก Word เป็น PDF แล้วนำมารวมแบบ PDF หรือเลือก Word ภาพเต็มหน้าเพื่อวางภาพคงที่ (แก้ข้อความไม่ได้)<br>พอร์ตแก้ไขได้ใช้กับไฟล์จากเว็บนี้ โดยใช้ธีมและฟอนต์ไฟล์แรก</small>
 <hr><h2>บีบอัดไฟล์</h2>
 <select id="cutQuality"><option value="1800">คมชัด · สำหรับพิมพ์</option><option value="1400" selected>สมดุล · ส่งออนไลน์</option><option value="1000">เล็ก · ประหยัดพื้นที่</option></select>
 <button id="smallPages" class="full">บีบอัดหน้าที่เลือกเป็น PDF</button>
@@ -1174,7 +1175,7 @@ async function addFilesCut(files){
  for(let i=0;i<src.count;i++){progress(f.name+' · '+(i+1)+' / '+src.count);let c=await src.draw(i,240);batch.push({i,src,on:true,angle:0,thumb:c.toDataURL('image/jpeg',.78)});c.width=1}
  for(let t of batch)cutItems.push({...t,id:++serial})
  }catch(e){console.error(e);src?.pdf?.destroy();issues.push(f.name+' • '+e.message)}}
- if(empty&&cutItems.length){let src=cutItems[0].src;$('cutFormat').value=(src.legacy||src.rec)&&cutItems.every(t=>t.src===src)?'native':'pdf'}else if($('cutFormat').value==='native'&&new Set(cutItems.map(t=>t.src)).size>1)$('cutFormat').value='pdf';showCards();$('doneCut').textContent=issues.join('\n');if(cutItems.some(p=>p.src.legacy))$('doneCut').textContent+=' ตรวจพบพอร์ต Word แบบกล่องลอย • จัดหน้าโดยประมาณ โปรดตรวจภาพก่อนส่งออก หากต้องการตำแหน่งตรงกับ Word ให้ใช้ PDF';if(issues.length)panel('บางไฟล์เปิดไม่ได้','<p>'+esc(issues.join(' • '))+'</p>ลองใช้ PDF ที่ไม่มีรหัสผ่าน')
+ if(cutItems.length){let word=cutItems.every(t=>/\.docx$/i.test(t.src.file.name));if(empty||$('cutFormat').value==='native')$('cutFormat').value=word?'native':'pdf'}showCards();$('doneCut').textContent=issues.join('\n');if(cutItems.some(p=>p.src.legacy))$('doneCut').textContent+=' ตรวจพบพอร์ต Word แบบกล่องลอย • จัดหน้าโดยประมาณ โปรดตรวจภาพก่อนส่งออก หากต้องการตำแหน่งตรงกับ Word ให้ใช้ PDF';if(issues.length)panel('บางไฟล์เปิดไม่ได้','<p>'+esc(issues.join(' • '))+'</p>ลองใช้ PDF ที่ไม่มีรหัสผ่าน')
 }
 function cutWord(){let files={},doc='',rels='',sect='';
  files['[Content_Types].xml']=enc.encode('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
@@ -1187,9 +1188,173 @@ function cutWord(){let files={},doc='',rels='',sect='';
  doc+=`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><!--NEXT--></w:pPr><w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="1" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="${x}" cy="${y}"/><wp:wrapNone/><wp:docPr id="${n}" name="Page ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="Photo"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="r${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${x}" cy="${y}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r></w:p>`
  },finish(){files['word/_rels/document.xml.rels']=wrap(rels);files['word/document.xml']=enc.encode('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>'+doc.replace('<!--NEXT-->','')+sect+'</w:body></w:document>');return tightZip(files)}}
 }
+async function mergeOriginal(runs){
+ const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',MC='http://schemas.openxmlformats.org/markup-compatibility/2006';
+ const docKey='word/document.xml',relKey='word/_rels/document.xml.rels',typesKey='[Content_Types].xml',styleKey='word/styles.xml',numKey='word/numbering.xml';
+ const files=Object.create(null),parse=s=>{let d=new DOMParser().parseFromString(s,'application/xml');if(d.querySelector('parsererror'))throw Error('อ่าน XML ของ Word ไม่ได้');return d},write=d=>enc.encode(new XMLSerializer().serializeToString(d));
+ const list=(d,n)=>Array.from(d.getElementsByTagNameNS(W,n)),get=(x,k='val')=>x.getAttributeNS(W,k),put=(x,v,k='val')=>x.setAttributeNS(W,'w:'+k,v),el=n=>doc.createElementNS(W,'w:'+n),child=(p,k)=>[...p.children].find(x=>x.localName===k);
+ let doc,body,rels,types,styles,nums,fx,seq=0,abs=0,num=0,draw=0,bookmark=0;
+ const addRel=(kind,target)=>{let r=rels.createElementNS(rels.documentElement.namespaceURI,'Relationship'),id='lukwaR'+(++seq);r.setAttribute('Id',id);r.setAttribute('Type',R+'/'+kind);r.setAttribute('Target',target);rels.documentElement.append(r);return id};
+ const override=(path,type)=>{let x=types.createElementNS(types.documentElement.namespaceURI,'Override');x.setAttribute('PartName','/'+path);x.setAttribute('ContentType',type);types.documentElement.append(x)};
+ const emptyRefs={};
+ function blank(kind){
+ if(!emptyRefs[kind]){
+ let path='lukwaBlank'+kind+'.xml',tag=kind==='header'?'hdr':'ftr';
+ files['word/'+path]=enc.encode('<w:'+tag+' xmlns:w="'+W+'"><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="1" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p></w:'+tag+'>');
+ override('word/'+path,'application/vnd.openxmlformats-officedocument.wordprocessingml.'+kind+'+xml');
+ emptyRefs[kind]=addRel(kind,path)
+ }
+ return emptyRefs[kind]
+ }
+ function boundary(){
+ let sec=body.lastElementChild;if(sec?.localName!=='sectPr')throw Error('ไม่พบการตั้งค่าหน้ากระดาษ Word');
+ sec.remove();let p=body.lastElementChild;
+ if(p?.localName!=='p'||list(p,'sectPr').length){p=el('p');body.append(p);let pr=el('pPr'),space=el('spacing');put(space,20,'line');put(space,'exact','lineRule');put(space,0,'after');put(space,0,'before');pr.append(space);p.append(pr)}
+ let pr=child(p,'pPr');if(!pr){pr=el('pPr');p.prepend(pr)}
+ pr.insertBefore(sec,child(pr,'pPrChange')||null)
+ }
+ function uniqueIds(d){
+ let ids=new Map();
+ for(let x of d.getElementsByTagNameNS('*','docPr'))x.setAttribute('id',++draw);
+ for(let x of list(d,'bookmarkStart')){ids.set(get(x,'id'),++bookmark);put(x,bookmark,'id')}
+ for(let x of list(d,'bookmarkEnd'))if(ids.has(get(x,'id')))put(x,ids.get(get(x,'id')),'id')
+ }
+ for(let [index,run] of runs.entries()){
+ progress('รวม Word '+(index+1)+' / '+runs.length);
+ let pkg=await rawParts(await nativeCut(run)),read=async k=>parse(await (await pkg.get(k)()).text()),bytes=async k=>new Uint8Array(await (await pkg.get(k)()).arrayBuffer());
+ let incoming=await read(docKey),part=list(incoming,'body')[0];
+ if(!part||part.lastElementChild?.localName!=='sectPr')throw Error('รองรับไฟล์ .docx มาตรฐานที่มีข้อมูลหน้ากระดาษ');
+ uniqueIds(incoming);
+ if(!index){
+ doc=incoming;body=part;rels=await read(relKey);types=await read(typesKey);
+ styles=pkg.has(styleKey)?await read(styleKey):parse('<w:styles xmlns:w="'+W+'"/>');
+ if(!pkg.has(styleKey)){addRel('styles','styles.xml');override(styleKey,'application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml')}
+ if(pkg.has('word/stylesWithEffects.xml'))fx=await read('word/stylesWithEffects.xml');
+ if(pkg.has(numKey)){nums=await read(numKey);for(let x of list(nums,'abstractNum'))abs=Math.max(abs,+get(x,'abstractNumId'));for(let x of list(nums,'num'))num=Math.max(num,+get(x,'numId'))}
+ for(let k of pkg.keys())if(![docKey,relKey,typesKey,numKey,styleKey,'word/stylesWithEffects.xml'].includes(k))files[k]=await bytes(k);
+ continue
+ }
+ if(['footnoteReference','endnoteReference','commentReference','altChunk','subDoc'].some(k=>list(part,k).length))throw Error('ไฟล์ '+run[0].src.file.name+' มีเชิงอรรถ ความคิดเห็น หรือเอกสารฝังที่ยังรวมไม่ได้ กรุณาใช้สำเนาที่นำส่วนนี้ออก');
+ boundary();
+ let prefix='Lk'+index+'_',root='word/'+prefix+'parts/',srcRel=await read(relKey),ct=await read(typesKey),srcStyles=pkg.has(styleKey)?await read(styleKey):null,srcNum=pkg.has(numKey)?await read(numKey):null;
+ let sm=new Map(),nm=new Map(),am=new Map(),rid=new Map(),defaults={},touched=new Set();
+ for(let a of incoming.documentElement.attributes)if(a.prefix==='xmlns'&&!doc.documentElement.hasAttribute(a.name))doc.documentElement.setAttributeNS(a.namespaceURI,a.name,a.value);
+ let ig=[doc,incoming].map(d=>d.documentElement.getAttributeNS(MC,'Ignorable')||'').join(' ').trim();
+ if(ig)doc.documentElement.setAttributeNS(MC,'mc:Ignorable',[...new Set(ig.split(/\s+/))].join(' '));
+ const theme=pkg.has('word/theme/theme1.xml')?await read('word/theme/theme1.xml'):null;
+ function freezeFonts(tree){
+ if(!theme||!tree)return;
+ for(let x of list(tree,'rFonts'))for(let [attr,key] of [['asciiTheme','ascii'],['hAnsiTheme','hAnsi'],['eastAsiaTheme','eastAsia'],['cstheme','cs']]){
+ let val=get(x,attr);if(!val)continue;
+ let group=theme.getElementsByTagNameNS('*',val.slice(0,5)+'Font')[0],font=group&&child(group,key==='cs'?'cs':key==='eastAsia'?'ea':'latin')?.getAttribute('typeface');
+ if(font){put(x,font,key);x.removeAttributeNS(W,attr)}
+ }
+ }
+ freezeFonts(srcStyles);freezeFonts(part);freezeFonts(srcNum);
+ if(srcStyles)for(let x of list(srcStyles,'style')){
+ if(get(x,'type')!=='paragraph'||child(x,'basedOn'))continue;
+ for(let k of ['pPr','rPr']){
+ let base=list(srcStyles,k+'Default')[0]?.firstElementChild;if(!base)continue;
+ let own=child(x,k);
+ if(!own){own=el(k);x.insertBefore(own,k==='pPr'?child(x,'rPr')||null:null)}
+ for(let prop of [...base.children].reverse()){
+ let old=child(own,prop.localName);
+ if(!old)own.prepend(prop.cloneNode(true));
+ else if(prop.localName==='spacing')for(let a of prop.attributes)if(!old.hasAttributeNS(W,a.localName))put(old,a.value,a.localName)
+ }
+ }
+ }
+ if(srcStyles)for(let x of list(srcStyles,'style')){
+ let id=get(x,'styleId');sm.set(id,prefix+id);
+ if(['1','true','on'].includes(get(x,'default')))defaults[get(x,'type')]=prefix+id;
+ x.removeAttributeNS(W,'default');put(x,prefix+id,'styleId');
+ let name=child(x,'name');if(name)put(name,prefix+get(name));
+ }
+ if(srcNum){
+ if(list(srcNum,'numPicBullet').length)throw Error('ยังไม่รองรับสัญลักษณ์รายการแบบรูปภาพใน Word');
+ if(!nums){nums=parse('<w:numbering xmlns:w="'+W+'"/>');addRel('numbering','numbering.xml');override(numKey,'application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml')}
+ for(let x of list(srcNum,'abstractNum')){am.set(get(x,'abstractNumId'),++abs);put(x,abs,'abstractNumId')}
+ for(let x of list(srcNum,'num')){nm.set(get(x,'numId'),++num);put(x,num,'numId')}
+ }
+ function adjust(d,content=false){
+ for(let tag of ['pStyle','rStyle','tblStyle','basedOn','next','link','styleLink','numStyleLink'])for(let x of list(d,tag))if(sm.has(get(x)))put(x,sm.get(get(x)));
+ for(let [key,map] of [['numId',nm],['abstractNumId',am]])for(let x of list(d,key))if(map.has(get(x)))put(x,map.get(get(x)));
+ if(content)for(let [tag,kind] of [['p','paragraph'],['tbl','table']])if(defaults[kind])for(let x of list(d,tag)){
+ let pr=child(x,tag+'Pr');if(!pr){pr=el(tag+'Pr');x.prepend(pr)}
+ if(!child(pr,tag+'Style')){let sty=el(tag+'Style');put(sty,defaults[kind]);pr.prepend(sty)}
+ }
+ }
+ adjust(part,true);
+ if(srcStyles){
+ adjust(srcStyles);
+ for(let x of list(srcStyles,'style')){if(fx)fx.documentElement.append(x.cloneNode(true));styles.documentElement.append(x)}
+ }
+ if(srcNum){
+ adjust(srcNum);
+ for(let x of list(srcNum,'abstractNum'))nums.documentElement.insertBefore(x,child(nums.documentElement,'num')||child(nums.documentElement,'numIdMacAtCleanup')||null);
+ for(let x of list(srcNum,'num'))nums.documentElement.insertBefore(x,child(nums.documentElement,'numIdMacAtCleanup')||null)
+ }
+ const resolve=(file,target)=>decodeURIComponent(new URL(target,'https://local.invalid/'+file).pathname.slice(1));
+ async function copy(k){
+ if(touched.has(k))return;touched.add(k);
+ if(!pkg.has(k))throw Error('ไม่พบส่วนประกอบ Word '+k);
+ let spec=[...ct.documentElement.children],type=spec.find(x=>decodeURIComponent(x.getAttribute('PartName')||'')==='/'+k)||spec.find(x=>x.getAttribute('Extension')?.toLowerCase()===k.split('.').pop().toLowerCase());
+ if(!type)throw Error('ไม่พบชนิดข้อมูล '+k);
+ override(root+k,type.getAttribute('ContentType'));
+ if(/\.(header|footer)\+xml$/.test(type.getAttribute('ContentType'))){let d=await read(k);freezeFonts(d);adjust(d,true);uniqueIds(d);files[root+k]=write(d)}
+ else files[root+k]=await bytes(k);
+ let pos=k.lastIndexOf('/')+1,rk=k.slice(0,pos)+'_rels/'+k.slice(pos)+'.rels';
+ if(pkg.has(rk)){
+ let links=await read(rk);
+ for(let r of links.documentElement.children)if(r.getAttribute('TargetMode')!=='External'){
+ let target=resolve(k,r.getAttribute('Target'));r.setAttribute('Target','/'+root+target);await copy(target)
+ }
+ files[root+rk]=write(links)
+ }
+ }
+ let refs=[];
+ for(let x of part.getElementsByTagName('*'))for(let a of x.attributes)if(a.namespaceURI===R||a.localName==='relid')refs.push(a);
+ let used=new Set(refs.map(a=>a.value));
+ for(let r of [...srcRel.documentElement.children]){
+ let old=r.getAttribute('Id');if(!used.has(old))continue;
+ let id='lukwaR'+(++seq);rid.set(old,id);r.setAttribute('Id',id);
+ if(r.getAttribute('TargetMode')!=='External'){let k=resolve(docKey,r.getAttribute('Target'));await copy(k);r.setAttribute('Target',root.slice(5)+k)}
+ rels.documentElement.append(r)
+ }
+ for(let a of refs){if(!rid.has(a.value))throw Error('มีรูปหรือส่วนประกอบ Word ที่อ้างอิงไม่ครบ');a.value=rid.get(a.value)}
+ let sec=list(part,'sectPr')[0];
+ for(let kind of ['footer','header'])for(let mode of ['first','even','default'])if(!list(sec,kind+'Reference').some(x=>get(x,'type')===mode)){
+ if(!list(body,kind+'Reference').some(x=>get(x,'type')===mode))continue;
+ let margin=child(sec,'pgMar');if(margin&&mode==='default'&&get(margin,kind==='header'?'top':'bottom')==='0')put(margin,0,kind);
+ let x=el(kind+'Reference');put(x,mode,'type');x.setAttributeNS(R,'r:id',blank(kind));sec.prepend(x)
+ }
+ let type=child(sec,'type');if(type)put(type,'nextPage');
+ body.append(...Array.from(part.children))
+ }
+ for(let [k,d] of [[docKey,doc],[relKey,rels],[typesKey,types],[styleKey,styles],[numKey,nums],['word/stylesWithEffects.xml',fx]])if(d)files[k]=write(d);
+ return zip(files)
+}
+let wholeQueue=[];
+function wholeDialog(){
+ panel('รวม Word ทั้งไฟล์',`<p>เรียงไฟล์จากบนลงล่าง • เริ่มแต่ละไฟล์ที่หน้าใหม่</p><div id="wholeList">${wholeQueue.map((f,i)=>`<div class="wholeItem"><span>${i+1}. ${esc(f.name)}<br><small>${sizeMB(f.size)}</small></span><button aria-label="เลื่อนขึ้น" data-move="-1" ${i?'':'disabled'}>↑</button><button aria-label="เลื่อนลง" data-move="1" ${i===wholeQueue.length-1?'disabled':''}>↓</button><button class="danger" data-move="0">ลบ</button></div>`).join('')}</div>
+ <p><small>เก็บรูปและข้อความที่แก้ไขได้ตามต้นฉบับ ใช้ฟอนต์เดิมบนเครื่องที่เปิดไฟล์ และตรวจตำแหน่งกล่องลอยอีกครั้งใน Word</small></p>
+ <div class="row"><button id="moreWhole">＋ เพิ่ม .docx</button><button class="primary" id="joinWhole" ${wholeQueue.length<2?'disabled':''}>รวมและดาวน์โหลด (${wholeQueue.length} ไฟล์)</button></div>`);
+ for(let [i,row] of [...$('wholeList').children].entries())for(let btn of row.querySelectorAll('button'))btn.onclick=()=>{let step=+btn.dataset.move,f=wholeQueue.splice(i,1)[0];if(step)wholeQueue.splice(i+step,0,f);wholeDialog()};
+ click('moreWhole',()=>$('wholePicker').click());
+ click('joinWhole',()=>task('กำลังรวม Word…',async()=>{
+ let out=await mergeOriginal(wholeQueue.map(file=>[{src:{file,count:1},i:0,angle:0}]));
+ download(out,'Lukwa-Word-'+wholeQueue.length+'.docx');
+ $('doneCut').textContent='รวม Word แล้ว '+wholeQueue.length+' ไฟล์ · '+sizeMB(out.size);wholeQueue=[];msg('ดาวน์โหลดไฟล์ Word แล้ว')
+ }))
+}
+click('wholeWord',()=>wholeQueue.length?wholeDialog():$('wholePicker').click());
+$('wholePicker').onchange=e=>{let picked=[...e.target.files];e.target.value='';if(!picked.length)return;if(picked.some(f=>!/[.]docx$/i.test(f.name)))return alert('เลือกเฉพาะไฟล์ .docx');wholeQueue.push(...picked);wholeDialog()};
+
 async function nativeCut(items){
  const src=items[0].src;
- if(items.some(t=>t.src!==src||t.angle)||!src.file.name.toLowerCase().endsWith('.docx'))throw Error('เลือกหน้า Word จากไฟล์เดียวโดยไม่หมุน หากรวมข้ามไฟล์ให้บันทึกจาก Word เป็น PDF แล้วเลือก PDF หรือ Word ภาพเต็มหน้า');
+ if(items.some(t=>t.angle||!t.src.file.name.toLowerCase().endsWith('.docx')))throw Error('โหมด Word คงต้นฉบับใช้กับไฟล์ .docx ที่ไม่หมุนหน้าเท่านั้น');
+ const runs=[];for(let t of items){if(runs.at(-1)?.[0].src!==t.src)runs.push([]);runs.at(-1).push(t)}
+ if(runs.length>1)return mergeOriginal(runs);
  if(items.length===src.count&&items.every((t,j)=>t.i===j))return src.file;
  const entries=await rawParts(src.file),read=async k=>new DOMParser().parseFromString(await (await entries.get(k)()).text(),'application/xml'),serialize=d=>enc.encode(new XMLSerializer().serializeToString(d));
  const doc=await read('word/document.xml'),W=doc.documentElement.lookupNamespaceURI('w'),R=doc.documentElement.lookupNamespaceURI('r'),nodes=(el,n)=>Array.from(el.getElementsByTagNameNS(W,n)),body=nodes(doc,'body')[0],ps=[...body.children],last=ps.pop(),create=n=>doc.createElementNS(W,'w:'+n);
