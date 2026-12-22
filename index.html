@@ -28,7 +28,7 @@
 #formB input:not([type=checkbox]),#formB textarea,#formB select{display:block;width:100%;margin:5px 0 10px;max-width:100%;padding:9px;font:inherit}
 #formB #fbFile,#formB #fbIdFile{display:none!important}#formB #fbList{background:#f1effc;color:#4b359a}#formB main{display:flex;flex-direction:column;align-items:center;gap:10px;overflow:auto;padding:12px;width:auto;margin:0}#fbPaper{width:min(100%,max(390px,calc((95dvh - 160px)*.707)));height:auto;box-shadow:0 3px 18px #30276023;flex:none}#fbNote{color:#8e410f}#formB button{padding:8px 12px}#formB main .row{align-items:center}#formB [hidden]{display:none!important}
 @media(max-width:800px){.fbGrid{display:block;height:auto}#formB aside{overflow:visible}#formB main{padding-bottom:35px}}
-</style>
+#formB #fbLeadInfo,#formB #fbAutoInfo{color:#51379c;background:#f3f0fb;padding:8px 12px;border-radius:9px;margin:5px 0 9px}#formB #fbAllLeads{border:1px solid #ddd8ef;border-radius:12px;padding:12px;background:#fcfbff}</style>
 <article>
 <header><b class="brand row" id="brand" title="กลับไปหน้าภาพรวม"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#ffacc2"/><path d="M18 28L7 17C0 7 13 3 18 11C23 3 36 7 29 17Z" fill="#542544"/></svg><span>I Love <i>lukwa</i></span></b><select id="books" aria-label="เลือกเล่ม"></select><button id="library" data-icon="book">จัดการเล่ม</button>
 <span id="sync" class="grow" role="status">กำลังเปิดงาน…</span><button id="recover" data-icon="undo">กู้คืน</button><button id="check" data-icon="check">ตรวจงาน</button><button class="primary" id="export" data-icon="download">ส่งออก</button></header>
@@ -47,14 +47,14 @@
 <textarea id="fbGrades" rows="8" aria-label="รายการผลการเรียน"></textarea>
 <div class="row"><button id="fbSeeGrades">ดูหน้าแรก</button><button id="fbBlankGrades">ใช้แบบกรอกเกรด</button></div></details>
 <details id="fbAllLeads"><summary>ข้อความนำฝั่งขวา · ๒๐ หัวข้อ</summary>
-<small>เริ่มด้วยข้อความตัวอย่าง โปรดตรวจชื่อ รางวัล และกิจกรรมให้ตรงกับผู้เรียนจริง ระบบแทน {ชื่อ} ด้วยชื่อที่กรอก</small>
+<small>เว็บเลือกคำบรรยายเด่นไม่เกิน ๒ รายการต่อหัวข้อและใส่ชื่อผู้เรียนให้ เมื่อแก้ข้อความนำเอง เว็บจะเก็บฉบับที่แก้ไว้จนกว่าจะเลือกใช้แบบอัตโนมัติ</small>
 <select id="fbTopic" aria-label="เลือกข้อความนำ"></select>
 <textarea id="fbTemplate" rows="7" aria-label="แก้ไขข้อความนำ"></textarea>
-<button id="fbDefault">คืนตัวอย่างหัวข้อนี้</button></details>
+<small id="fbAutoInfo"></small><div class="row"><button id="fbDefault">เรียบเรียงหัวข้อนี้ใหม่</button><button id="fbAutoAll">ใช้อัตโนมัติทุกหัวข้อ</button></div></details>
 <div class="row"><button id="fbPin">ล็อกจุดเริ่มแต่ละหน้า</button><button id="fbFlow">จัดหน้าใหม่</button></div><small>ล็อกให้รายการแรกของแต่ละหน้าเริ่มหน้าใหม่เสมอ หากเพิ่มข้อความจนเต็ม เว็บจะแทรกหน้าให้</small><div class="row"><button id="fbAdd">＋ เพิ่มผลงาน</button><button id="fbUndo">↶ ย้อนกลับ</button><button id="fbSort">เรียงตามหัวข้อ</button></div>
 <select id="fbList" aria-label="เลือกรายการ"></select>
 <div id="fbFields"><label>หัวข้อฝั่งซ้าย<select id="fbKey"></select></label>
-<label>ข้อความนำฝั่งขวา · ใช้ร่วมกันในหัวข้อนี้<textarea rows="3" id="fbLead"></textarea></label><button id="fbLeadReset">ใช้ข้อความอัตโนมัติ</button><label>เลขเอกสาร เช่น ๑ หรือ ๑–๓<input id="fbNo"></label>
+<label>ข้อความนำฝั่งขวา · ใช้ร่วมกันในหัวข้อนี้<textarea rows="5" id="fbLead" placeholder="เพิ่มคำบรรยายผลงานด้านล่างเพื่อสร้างข้อความนำ"></textarea></label><small id="fbLeadInfo"></small><button id="fbLeadReset">เรียบเรียงใหม่จากคำบรรยาย</button><label>เลขเอกสาร เช่น ๑ หรือ ๑–๓<input id="fbNo"></label>
 <label>หลักฐานและหรือกรณีตัวอย่าง<textarea id="fbText" rows="6" placeholder="พิมพ์หรือวางคำบรรยายใต้รูป"></textarea></label>
 <label><input type="checkbox" id="fbBreak"> เริ่มรายการนี้ในหน้าใหม่</label>
 <div class="row"><button id="fbUp">↑ เลื่อนขึ้น</button><button id="fbDown">↓ เลื่อนลง</button><button id="fbDelete" class="danger">ลบรายการ</button></div></div>
@@ -1535,11 +1535,101 @@ function person(line){
  let s=line.trim().replace(/^ชื่อ\s*(?:[-–]?\s*นามสกุล)?\s*[:：]?\s*/,'').replace(/\s*นามสกุล\s*[:：]?\s*/,' ').split(/กำลังศึกษา|ชั้นเรียน|ระดับชั้น|แผนกวิชา|สาขาวิชา|รหัสประจำตัว|เลขประจำตัว|\sชั้น\s/)[0].trim().replace(/\s+/g,' ');
  return /[ก-ฮa-z]/i.test(s)&&!s.includes('…')?s:''
 }
-const examples={"1.1.1": "เป็นผู้มีทักษะในวิชาชีพและมีการพัฒนาอย่างสม่ำเสมอรู้จักนำความรู้ในวิชาชีพไปใช้ให้เกิดประโยชน์ต่อตนเองและผู้อื่นดังต่อไปนี้", "1.1.2": "ได้ใช้วิชาความรู้ที่เรียนมาในการคิดวิเคราะห์แก้ไขปัญหา ในการเข้าร่วมแข่งขันทักษะวิชาชีพ จึงทำให้สามารถเป็นตัวแทนเข้าร่วมแข่งขัน ในระดับจังหวัด ระดับภาค และระดับชาติ จนกระทั่งได้รับรางวัลชนะเลิศ การแข่งขันทักษะวิชาชีพสาขาเมคคาทรอนิกส์และหุ่นยนต์ ในระดับชาติ  และอีกทั้งยังได้จัดทำโครงการสิ่งประดิษฐ์เพื่อชุมชนร่วมกับโครงการทุนนวัตกรรมสายอาชีพขั้นสูง", "1.1.3": "มีความมุ่งมั่นขยันหมั่นเพียร พยายามศึกษาแสวงหาความรู้เพื่อเพิ่มพูนความรู้และประสบการณ์ในการพัฒนาตนเองในห้องสมุดและทาง Internet", "1.2.1": "มีการวางระบบการทำงานแบ่งบทบาทหน้าที่ในการเป็นคณะทำงานชมรมวิชาชีพช่างเมคคาทรอนิกส์และหุ่นยนต์ ในกิจกรรมต่างๆของชมรม เช่น กิจกรรมไหว้ครู กิจกรรมชาติ ศาสนา พระมหากษัตริย์ กิจกรรมบำเพ็ญประโยชน์ของชมรม", "1.2.2": "สามารถทำงานเป็นกลุ่มและทำงานร่วมกับผู้อื่นได้ดี", "1.2.3": "สามารถนำเทคโนโลยีมาใช้เพื่อการติดต่อสื่อสาร และสืบค้นข้อมูลเพื่อประโยชน์ในการเรียนและในชีวิตประจำวัน", "1.3.1": "เป็นผู้ที่มีสุขภาพร่างกายแข็งแรงสมบูรณ์ตามวัย มักใช้เวลาว่างในการออกกำลังกายทำให้เสริมสร้างบุคลิกภาพ รู้จักการใช้วาจาที่สุภาพอ่อนน้อม กับครู อาจารย์ เพื่อน และบุคคลทั่วไปเสมอ รวมถึงการยิ้มแสดงถึงอัธยาศัยที่ดี การไหว้ที่นอบน้อม ตามแบบอย่างวัฒนธรรมไทย ด้วยการมีสัมมาคารวะที่ดีจึงเป็นที่รักใคร่ของครูอาจารย์ และเป็นแบบอย่างที่ดีในการแต่งกายที่ถูกต้องตามระเบียบของวิทยาลัย", "1.3.2": "เป็นผู้ที่มีสุขภาพจิตที่ดีมีมนุษยสัมพันธ์ที่ดี สามารถทำงานตามที่ได้รับมอบหมายสำเร็จได้อย่างรวดเร็ว ดูแลสุขภาพจิตของตนเองด้วยการฝึกนั่งสมาธิ สวดมนต์ และร่วมกิจกรรมทางศาสนา ช่วยเหลือผู้อื่น มีสติและความรับผิดชอบในสิ่งที่ตนกระทำ มีกริยามารยาทที่เรียบร้อย", "1.3.3": "เป็นผู้ที่มีสุขนิสัยที่ดี ไม่ยุ่งเกี่ยวกับสิ่งเสพติดทุกๆชนิด ใช้เวลาว่างให้เกิดประโยชน์ด้วยการอ่านหนังสือ ฝึกทักษะวิชาชีพ ออกกำลังกายให้สุขภาพแข็งแรงอยู่เสมอ", "1.4.1": "เป็นผู้ปฏิบัติตนเป็นคนดี มีระเบียบวินัยในตนเอง มีความซื่อสัตย์สุจริต ตรงต่อเวลา มีความรับผิดชอบต่อหน้าที่ของตนเอง สามารถทำงานได้ประสบผลสำเร็จเป็นที่ยอมรับจากผลงานและรางวัลที่ได้รับ", "1.4.2": "เป็นผู้ที่ปฏิบัติตนเป็นบุตรที่ดีของบิดามารดา มีความกตัญญู ต่อผู้มีพระคุณและญาติมิตร ให้ความเคารพต่อผู้ที่อาวุโสกว่าเสมอ ช่วยเหลืองานทางครอบครัว บำเพ็ญตนให้เป็นประโยชน์ต่อสังคม มีจิตใจเอื้อเฟื้อเผยแผ่ต่อผู้อื่น", "1.4.3": "เป็นผู้ดำเนินชีวิตตามหลักปรัชญาเศรษฐกิจพอเพียง ทำให้เป็นคนรู้จักประหยัด อดออม และใช้สิ่งของต่างๆ อย่างคุ้มค่า", "1.4.4": "เป็นผู้ที่มีความรักในระบอบประชาธิปไตย มีภาวะการเป็นผู้นำตามหลักการปกครองระบอบประชาธิปไตย", "1.4.5": "เป็นผู้ที่มีความภูมิใจในความเป็นเยาวชนไทย มีการแสดงออกถึงความจงรักภักดีต่อสถาบันชาติ ศาสนา พระมหากษัตริย์", "1.5.1": "เป็นผู้ที่รู้คุณค่าของการใช้ภาษาไทย รักการใช้ภาษาไทย ด้วยการใช้ภาษาไทยให้ถูกต้องทั้ง การฟัง การพูด การอ่าน และการเขียน", "1.5.2": "มีความภาคภูมิใจในความเป็นเยาวชนคนไทย ประพฤติตนตั้งมั่นอยู่ในความดี มีคุณธรรม จริยธรรม เป็นแบบอย่างในการประพฤติตนตามหลักคำสอนของพุทธศาสนา มีจิตสำนึกในความเป็นไทย", "1.5.3": "เป็นผู้ที่มีจิตสำนึกในการอนุรักษ์ทรัพยากรธรรมชาติและสิ่งแวดล้อม", "2.1": "เป็นผู้ทำคุณประโยชน์ต่อวิทยาลัยฯ ชุมและสังคม เป็นผู้ที่มีจิตสาธารณะไม่ยึดประโยชน์ส่วนตนเป็นที่ตั้ง", "2.2": "ถือว่าเป็นบุคคลที่มีคุณภาพ มีความขยันหมั่นเพียร ในการศึกษาเล่าเรียนอย่างสม่ำเสมอ มีผลการเรียนที่ดี แม้ว่าจะมีภารกิจและกิจกรรมหลายด้าน อีกทั้งยังสามารถสร้างชื่อเสียงให้กับสถานศึกษา ทำตนให้เป็นประโยชน์ต่อสังคม", "2.3": "เป็นผู้มีความประพฤติดีงามมีน้ำใจ โอบอ้อมอารี อ่อนน้อมถ่อมตนมีความเลื่อมใสในพุทธศาสนา เป็นผู้มีความกตัญญูกตเวทิตา ไม่เคยทำผิดกฎระเบียบ ข้อบังคับของวิทยาลัยฯ และเป็นผู้อุทิศตนต่อส่วนรวม"};
+const focusB={
+ '1.1.1':/ทักษะ|แข่งขัน|ศึกษา|เรียนรู้|ประกวด/,
+ '1.1.2':/วิเคราะห์|คิด|แก้ปัญหา|ออกแบบ|แก้ไข/,
+ '1.1.3':/ฝึก|พยายาม|พัฒนา|เรียน|ศึกษา/,
+ '1.2.1':/วางแผน|ตัดสินใจ|กำหนด|แบ่ง|จัดระบบ/,
+ '1.2.2':/ร่วม|ทีม|กลุ่ม|ประสาน/,
+ '1.2.3':/เทคโนโลยี|สื่อ|วิดีโอ|ข้อมูล|ซอฟต์แวร์|AI/i,
+ '1.3.1':/สุขภาพ|กีฬา|วิ่ง|ออกกำลัง/,
+ '1.3.2':/สมาธิ|อารมณ์|ผ่อนคลาย|ศิลปะ|สุขภาพจิต/,
+ '1.3.3':/เวลาว่าง|เสพติด|สุขนิสัย/,
+ '1.4.1':/รับผิดชอบ|วินัย|ซื่อสัตย์|หน้าที่/,
+ '1.4.2':/ครอบครัว|แม่|พ่อ|ช่วยเหลือ|เสียสละ/,
+ '1.4.3':/ออม|ประหยัด|รายได้|ค่าใช้จ่าย/,
+ '1.4.4':/ผู้นำ|เลือกตั้ง|ประธาน|ประชุม|หัวหน้า/,
+ '1.4.5':/ชาติ|ศาสนา|พระ|ถวาย/,
+ '1.5.1':/ภาษาไทย|พูด|เขียน|อ่าน|พิธีกร/,
+ '1.5.2':/ไทย|วัฒนธรรม|ประเพณี/,
+ '1.5.3':/อนุรักษ์|สิ่งแวดล้อม|ทรัพยากร|ขยะ/,
+ '2.1':/ชุมชน|อาสา|ช่วยเหลือ|ประโยชน์/,
+ '2.2':/รางวัล|แข่งขัน|ผลงาน|ประกวด/,
+ '2.3':/สร้างสรรค์|คุณธรรม|ออกแบบ|นวัตกรรม/
+};
+function extractB(text,name){
+ let s=text.replace(/\s+/g,' ').replace(/^[-•–]\s*/,'').replace(/\(เอกสารหมายเลข[^)]*\)/g,'').trim();
+ if(name&&s.startsWith(name))s=s.slice(name.length).trim();
+ s=s.replace(/^(?:ใน)?(?:ปี\s*)?(?:พ\.ศ\.\s*)?[๐-๙0-9]{4}\s+/,'').replace(/^(?:ดิฉัน|ข้าพเจ้า|ฉัน|กระผม|ผม)\s*/,'').trim();
+ if(!s||/^(?:พิมพ์คำอธิบาย|ไม่มีข้อมูล|ยังไม่มี|[-. …]+$)/.test(s))return '';
+ let a=s.split(/\s+(?=โดย|เพื่อ|ซึ่ง|พร้อมทั้ง|รวมทั้ง|ทำให้|ส่งผล|ส่งเสริม|ประจำปี|ภายใต้|ครบรอบ|ตลอดจน|และได้|เป็นการ|จึงได้รับ|ถ่ายทอด|เรียนรู้|ผลงานคลิป|ในนาม|ณ\s)|[;\n]|(?=มีการวางระบบ|และได้มีส่วน|ทำให้สามารถ)/).filter(Boolean);
+ let action=a[0];
+ if(/^(?:ได้)?เป็นตัวแทน/.test(action)&&/^เพื่อเข้าร่วม/.test(a[1]||''))action=a[1].slice(5);
+ if(action.length<23&&a[1]&&action.length+a[1].length<105)action+=' '+a[1];
+ if(action.length>108){
+ let cuts=[...action.matchAll(/\s+(?=[ก-๙A-Z“])|(?=และ(?:มี|เป็น|จัด|ฝึก|เข้าร่วม|นำ|ใช้|ร่วม|ได้)|ในโครงการ|ในการ|เพื่อให้|โดยมี)/g)].map(m=>m.index).filter(i=>i>=34&&i<=108&&!/[A-Za-z]$/.test(action.slice(0,i)));
+ let at=cuts.pop();if(at&& !action.startsWith('ใช้เวลา')&& !/[“"(][^”")]*$/.test(action.slice(0,at)))action=action.slice(0,at)
+ }
+ action=action.trim().replace(/[ ,，;]+$/,'');
+ if(action.startsWith('ใช้เวลา')&&action.length>112)return ''; if(action.length>170||/(?:เพื่อ|และ|โดย|สำหรับ|เนื่องจาก|จึงได้รับความไว้วางใจให้)$/.test(action))return '';
+ if(/^รางวัล/.test(action)){
+ let [prize,event]=action.split(/\s+(?:เข้า)?ร่วมการแข่งขัน/);
+ return 'มีผลงาน'+prize+(event?' จากการแข่งขัน'+event:'')
+ }
+ if(/^(?:โครงการ|การแข่งขัน|กิจกรรม|การประกวด|การอบรม|การจัด|การทำ|การพัฒนา|การเข้าร่วม|เกียรติบัตร|ภาพ|ผลงาน|หลักสูตร)/.test(action))return 'มีผลงานเกี่ยวกับ'+action;
+ if(!/^(?:เสียสละ|ได้|ร่วม|เป็น|รับ|มี|ฝึก|พัฒนา|วาง|เข้าร่วม|สร้าง|จัด|ทำ|นำ|ใช้|ออก|ปฏิบัติ|ดูแล|แสดง|ให้|สาธิต|ประดิษฐ์|เก็บ|ช่วย|ศึกษา|เรียน|รู้จัก|ดำเนิน|ตั้งใจ|แบ่ง|เข้ารับ|บริจาค|ออกแบบ|ผลิต|ส่ง|ผ่าน|ออม|ไม่|สามารถ|ปลูก|รักษา|ประหยัด|ออกกำลัง|สวม|ปฏิเสธ|เคารพ|เลือก|สนับสนุน|ประยุกต์|เขียน|บำเพ็ญ|รณรงค์|เดินทาง)/.test(action))return 'มีผลงานเรื่อง “'+action+'”';
+ return action
+}
+function draftB(k){
+ const name=person(data.Name),rows=data.rows.filter(r=>r.key===k&&r.text.trim()&&!r.grade&&!/^(?:พิมพ์คำอธิบาย|ไม่มีข้อมูล|ยังไม่มี|[-. …]+$)/.test(r.text.trim()));
+ let pool=rows.map(r=>({r,phrase:extractB(r.text,name),score:focusB[k]?.test(r.text)?2:0})).filter(x=>x.phrase);
+ let picked=[];
+ for(let x of pool){
+ if(x.phrase.startsWith('มีผลงานเรื่อง'))x.score--;
+ if(focusB[k]?.test(x.phrase))x.score++;
+ }
+ pool.sort((a,b)=>b.score-a.score);
+ for(let item of pool){
+ let normal=x=>x.replace(/ระดับ[^ ]+|[\d๐-๙\s]/g,'');
+ if(picked.some(x=>normal(x.phrase).slice(0,26)===normal(item.phrase).slice(0,26)))continue;
+ if(picked.length&&item.phrase.length+picked[0].phrase.length>188)continue;
+ picked.push(item);if(picked.length===2)break
+ }
+ let link=({'1.2.1':' และ','1.2.2':' อีกทั้งยัง','1.3.1':' และ','1.4.2':' และ','1.4.3':' อีกทั้งยัง','1.4.4':' และ','1.5.1':' และ','2.1':' และ'})[k]||' นอกจากนี้ยัง';
+ let body=picked.map(x=>x.phrase).join(link);
+ if(picked.length===1){
+ let src=picked[0].r.text.trim().replace(/\s+/g,' ');
+ let details=src.split(/ (?=โดย|พร้อมทั้ง|เพื่อ|ซึ่ง|ภายใต้|ณ |นอกจากนี้|จึง|ทำให้|และได้|เรียนรู้|ถ่ายทอด|ส่งผล)/).slice(1);
+ let context=details.find(t=>t.startsWith('ณ ')&&t.length<34&&!body.includes(t));
+ if(context)body+=' '+context;
+ let facts=details.filter(t=>/^(โดย(?!มี)|พร้อมทั้ง|เรียนรู้|ถ่ายทอด|และได้)/.test(t)&&!body.includes(t)&&t.length>=8&&body.length+t.length<216&&!/(เพื่อ|ให้|ของ|และ|โดย|ใน)$/.test(t));
+ facts.sort((a,b)=>Number(focusB[k]?.test(b))-Number(focusB[k]?.test(a)));
+ if(facts.length)body+=' '+facts[0]
+ }
+ if(picked.length===2){
+ let shared=body.match(/ (ในโครงการ [A-Za-z0-9๐-๙ ]+) นอกจากนี้ยัง/);
+ if(shared&&body.endsWith(shared[1]))body=body.replace(' '+shared[1]+' นอกจากนี้ยัง',' และ')
+ }
+ 
+ let label=topic(k).replace(/^[๐-๙0-9.]+\s*/,'');
+ if(!body&&rows.length){
+ let src=rows[0],sample=src.text.trim().slice(0,130),pos=sample.lastIndexOf(' ');
+ if(pos<28)pos=Array.from(new Intl.Segmenter('th',{granularity:'word'}).segment(sample)).at(-1)?.index||100;
+ body='มีผลงานในหัวข้อ “'+label+'” ตามคำบรรยายที่ว่า “'+sample.slice(0,pos)+'…”';
+ picked.push({r:src})
+ }
+ return {text:body?(name||'{ชื่อ}')+' '+body:'',picked,rows}
+}
 function opening(k){
  if(!k)return '';
- let name=person(data.Name)||'{ชื่อ}';
- return (data.leads?.[k]??('{ชื่อ} '+examples[k])).replaceAll('{ชื่อ}',name).trim()
+ const custom=data.leads?.[k];
+ return custom==null?draftB(k).text:custom.replaceAll('{ชื่อ}',person(data.Name)||'{ชื่อ}').trim()
+}
+function explainB(k,id){
+ const box=f(id);if(!k){box.textContent='';return}
+ const {rows,picked}=draftB(k),manual=data.leads?.[k]!=null;
+ let refs=picked.map(({r})=>r.no?thai(r.no):'รายการ '+thai(data.rows.indexOf(r)+1)).join(', ');
+ box.textContent=(manual?'แก้เอง · เก็บข้อความนี้ไว้':'อัตโนมัติ')+' · '+(rows.length?(refs?(manual?'ฉบับอัตโนมัติอ้างอิง ':'เรียบเรียงจาก ')+ 'เอกสาร '+refs:'กรุณาตรวจคำบรรยาย'):'ยังไม่มีคำบรรยายในหัวข้อนี้')
 }
 const gradeBlank=()=>[1,2,1,2,1].map(n=>'ภาคเรียนที่ '+thai(n)+' ปี ………… เกรดเฉลี่ย …………').concat('เกรดเฉลี่ยสะสม …………').join('\n');
 function gradeMatch(r){return r.grade||/^(?:ผลการเรียน(?:ภาค|ประจำ|เฉลี่ย|สะสม|ที่|รวม)|ภาคเรียนที่.*(?:เกรด|เฉลี่ย)|เกรดเฉลี่ย|เกียรติบัตรผลการเรียน|ผลการศึกษา(?:ประจำ|ภาค)|(?:GPAX|GPA)\b)/i.test(r.text.trim().replace(/^[-•]\s*/,''))}
@@ -1550,7 +1640,7 @@ function separateGrades(){
  if(!data.grades?.trim())data.grades=gradeBlank();
  let seen=new Set(),who=person(data.Name);
  for(let r of data.rows){
- if(who&&r.key&&!seen.has(r.key)&&r.text.replace(/\s/g,'')===opening(r.key).replace(/\s/g,''))r.sameLead=r.text;
+ if(who&&data.leads?.[r.key]!=null&&r.key&&!seen.has(r.key)&&r.text.replace(/\s/g,'')===opening(r.key).replace(/\s/g,''))r.sameLead=r.text;
  seen.add(r.key)
  }
 }
@@ -1562,7 +1652,13 @@ on('BlankGrades',()=>{if(!confirm('แทนที่ผลการเรีย
 f('GradeBox').ontoggle=()=>{if(f('GradeBox').open)gradesChanged()};
 f('Grades').onfocus=remember;
 f('Grades').oninput=()=>{data.grades=f('Grades').value;gradesChanged()};
-f('Topic').onchange=fillTemplate;
+f('Topic').onchange=()=>{fillTemplate();explainB(f('Topic').value,'AutoInfo')};
+ on('AutoAll',()=>{
+ const changed=keys.filter(k=>data.leads?.[k]!=null&&data.rows.some(r=>r.key===k&&r.text.trim()));
+ if(changed.length&&!confirm('แทนที่ข้อความนำที่แก้เอง '+changed.length+' หัวข้อด้วยข้อความจากคำบรรยาย? สามารถกดย้อนกลับได้'))return;
+ if(changed.length){remember();for(let k of changed)delete data.leads[k]}
+ refresh()
+ });
 f('Template').onfocus=remember;
 f('Template').oninput=()=>{setLead(f('Topic').value,f('Template').value);if(row()?.key===f('Topic').value)f('Lead').value=f('Template').value;update()};
 on('Default',()=>{remember();if(data.leads)delete data.leads[f('Topic').value];fillTemplate();recalcLead();fillTemplate();update()});
@@ -1639,7 +1735,7 @@ function splitRows(rows){
  }))
 }
 function recalcLead(){
- f('Lead').value=row()?opening(row().key):'';
+ f('Lead').disabled=f('LeadReset').disabled=!row()?.key;f('Lead').value=row()?opening(row().key):'';
  f('Intro').placeholder=firstIntro()||'สร้างข้อความนำจากชื่อผู้เรียนอัตโนมัติ';
  f('Who').textContent=person(data.Name)?'ผู้เรียน · '+person(data.Name):'ไม่พบชื่อผู้เรียน กรุณากรอกชื่อและนามสกุลเพื่อสร้างข้อความนำ';
  f('Who').style.color=person(data.Name)?'#35614e':'#a54b11'
@@ -1654,7 +1750,11 @@ function refresh(){
  if(row()){f('Key').value=row().key;f('No').value=row().no;f('Text').value=row().text;f('Break').checked=row().br;f('Up').disabled=!sel;f('Down').disabled=sel===data.rows.length-1}
  update()
 }
-function update(){saveB();clearTimeout(scheduled);scheduled=setTimeout(()=>repage(true),110)}
+function update(){
+ if(document.activeElement!==f('Lead'))f('Lead').value=row()?opening(row().key):'';
+ if(document.activeElement!==f('Template'))fillTemplate();
+ explainB(row()?.key,'LeadInfo');explainB(f('Topic').value,'AutoInfo');
+ saveB();clearTimeout(scheduled);scheduled=setTimeout(()=>repage(true),110)}
 function loadRows(rows,info){
  if(!rows.length)return alert('ไม่พบคำบรรยายใต้รูปหรือหลักฐานในไฟล์นี้');
  if(data.rows.length&&!confirm('แทนที่รายการรายงานเดิมด้วย '+rows.length+' รายการ? ย้อนกลับได้ก่อนปิดหน้ารายงาน'))return;
@@ -1665,7 +1765,7 @@ function loadRows(rows,info){
  if(!confirm('ใช้ชื่อ เกรด ข้อความนำ และรายชื่อผู้ลงนามเดิมกับผลงานชุดนี้หรือไม่? กดยกเลิกเพื่อล้างข้อมูลบุคคลเดิม')){data.Name=data.Sign=data.Intro=data.grades='';data.leads={}}
  f('Info').open=true
  }
- if(info){let own=data.leads||{};Object.assign(data,info);data.leads={...data.leads,...own};f('Info').open=true}data.rows=sortB(rows);separateGrades();sel=view=0;refresh();gradesChanged();if(!person(data.Name))f('Info').open=true
+ if(info){let own=data.leads||{};Object.assign(data,info);data.leads=own;f('Info').open=true}data.rows=sortB(rows);separateGrades();sel=view=0;refresh();gradesChanged();if(!person(data.Name))f('Info').open=true
 }
 function fromPages(arr,local,num=1){
  return arr.flatMap((p,i)=>p.caption?.trim()?[{key:p.unknown?'':p.key,no:thai(local?numberOf(p):p.no||Number(numeric(num))+i),text:p.caption.trim(),br:false}]:[])
@@ -1737,10 +1837,10 @@ f('File').onchange=async e=>{
  }catch(err){console.error(err);alert('อ่านไม่ได้ กรุณาใช้พอร์ตหรือแบบรายงาน ข. นามสกุล .docx')}finally{f('Fields').parentElement.inert=false;repage(false)}
 };
 f('Lead').onfocus=remember;
- f('Lead').oninput=()=>{setLead(row().key,f('Lead').value);fillTemplate();update()};
+ f('Lead').oninput=()=>{if(!row()?.key)return;setLead(row().key,f('Lead').value);fillTemplate();update()};
  on('LeadReset',()=>{remember();if(data.leads)delete data.leads[row().key];recalcLead();fillTemplate();update()});
  for(let k of [...meta,'Key','No','Text','Break']){
- f(k).onfocus=remember;f(k).oninput=()=>{if(meta.includes(k))data[k]=f(k).value;else{row()[k==='Break'?'br':k.toLowerCase()]=k==='Break'?f(k).checked:f(k).value;labels()}if(k==='Key'||k==='Name')recalcLead();fillTemplate();update()}
+ f(k).onfocus=remember;f(k).oninput=()=>{if(meta.includes(k))data[k]=f(k).value;else{row()[k==='Break'?'br':k.toLowerCase()]=k==='Break'?f(k).checked:f(k).value;labels()}if(k==='Key'||k==='Name')recalcLead();update()}
 }
 f('List').onchange=()=>{sel=f('List').selectedIndex;refresh()};
 on('Add',()=>{remember();let k=row()?.key||keys[0];sel=row()?sel+1:0;data.rows.splice(sel,0,{...blank(),key:k});refresh();f('Text').focus()});
@@ -1780,12 +1880,12 @@ function repage(follow){
  layout=[];let pg;
  function next(){let top=layout.length?[]:info;pg={top,blocks:[],room:Math.max(1,34-top.length-(top.length?1:0)),start:34-top.length-(top.length?1:0)};layout.push(pg)}
  next();buildGrades(pg);if(data.rows.length||data.Sign.trim())next();
- let prev='',bad=0,missing=0;
+ let prev='',bad=0,missing=0;const introduced=new Set();
  for(let [i,r] of data.rows.entries()){
  if(!r.key||!r.text.trim())bad++;if(!r.no.trim())missing++;
  if(r.br&&pg.blocks.length)next();
- let intro=prev!==r.key?opening(r.key):'';
- let leadOnly=intro&&r.sameLead===r.text;
+ let intro=introduced.has(r.key)?'':opening(r.key);introduced.add(r.key);
+ let leadOnly=intro&&data.leads?.[r.key]!=null&&r.sameLead===r.text&&intro.replace(/\s/g,'')===r.text.replace(/\s/g,'');
  let right=intro?originalLines(intro,211,{kind:'lead'}):[];
  if(intro&&!leadOnly)right.push({text:'',kind:'gap'});
  if(!leadOnly)for(let s of r.text.trim().replace(/^[-•–]\s*/,'').split(/\n+/).filter(Boolean)){
@@ -1869,7 +1969,7 @@ on('Prev',()=>{view--;preview()});on('Next',()=>{view++;preview()});
 async function outputB(pdf){
  clearTimeout(scheduled);repage(false);if(f('Word').disabled)return;
  if(!person(data.Name)){f('Info').open=true;f('Name').focus();alert('กรอกชื่อและนามสกุลผู้เรียน เพื่อใส่ชื่อในรายงาน');return}
- if(!confirm('ตรวจสอบข้อความตัวอย่างทุกหัวข้อ โดยเฉพาะการประกวด รางวัล และกิจกรรม ว่าตรงกับผู้เรียนแล้วหรือยัง?'+(!data.grades.trim()||data.grades.includes('…')?'\nหน้าแรกยังมีช่องว่างสำหรับกรอกผลการเรียน':'')+'\nกดตกลงเพื่อส่งออก'))return;
+ if(!confirm('ตรวจข้อความนำและเลขอ้างอิงกับคำบรรยายใต้รูปแล้วหรือยัง?'+(!data.grades.trim()||data.grades.includes('…')?'\nหน้าแรกยังมีช่องว่างสำหรับกรอกผลการเรียน':'')+'\nกดตกลงเพื่อส่งออก'))return;
  if(data.rows.some(r=>!r.no.trim())&&!confirm('บางรายการไม่มีเลขเอกสาร ส่งออกต่อหรือไม่?'))return;
  f('Lock').disabled=f('Word').disabled=f('Pdf').disabled=true;
  try{
