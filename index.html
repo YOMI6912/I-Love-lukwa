@@ -37,7 +37,7 @@
 <div class="fbGrid"><aside>
 <div class="row"><button id="fbBook" class="primary">ดึงคำบรรยายเล่มนี้</button><button id="fbImport">นำเข้า Word</button><input type="file" hidden id="fbFile" accept=".docx"></div>
 <small>ใช้ได้ทั้งพอร์ตและแบบรายงาน ข. • สำเนาแยกจากพอร์ต บันทึกในเบราว์เซอร์นี้ตามเล่ม</small>
-<button id="fbIdentity">ดึงชื่อจาก Word อีกไฟล์</button><input id="fbIdFile" type="file" accept=".docx" hidden><p id="fbWho"></p><details id="fbInfo"><summary>ข้อมูลผู้เสนอและผู้ลงนาม</summary>
+<button id="fbIdentity">ดึงชื่อจาก Word อีกไฟล์</button><input id="fbIdFile" type="file" accept=".docx" hidden><p id="fbWho"></p><button type="button" id="fbUnlockProfile" hidden>ปลดล็อกหัวรายงาน</button><details id="fbInfo"><summary>ข้อมูลผู้เสนอและผู้ลงนาม</summary>
 <label>ชื่อ นามสกุล และชั้นเรียน<input id="fbName" placeholder="ชื่อ … นามสกุล … กำลังศึกษาอยู่ชั้น …"></label>
 <label>สถานศึกษา อำเภอ จังหวัด<input id="fbSchool" placeholder="ชื่อสถานศึกษา … อำเภอ … จังหวัด …"></label>
 <label>ข้อความนำฝั่งซ้าย<textarea id="fbIntro" rows="2"></textarea></label>
@@ -1535,6 +1535,50 @@ function person(line){
  let s=line.trim().replace(/^ชื่อ\s*(?:[-–]?\s*นามสกุล)?\s*[:：]?\s*/,'').replace(/\s*นามสกุล\s*[:：]?\s*/,' ').split(/กำลังศึกษา|ชั้นเรียน|ระดับชั้น|แผนกวิชา|สาขาวิชา|รหัสประจำตัว|เลขประจำตัว|\sชั้น\s/)[0].trim().replace(/\s+/g,' ');
  return /[ก-ฮa-z]/i.test(s)&&!s.includes('…')?s:''
 }
+const profileKey='lukwa.formB.student.v1';
+function readProfile(){
+ let raw='';
+ try{raw=localStorage.getItem(profileKey)||''}catch{}
+ const link=typeof location!=='undefined'&&location.hash.match(/^#fb1=([a-zA-Z0-9_-]{1,500})$/);
+ function decode(value){
+  try{
+   const [first,last,avg,...rest]=new TextDecoder().decode(Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))).split('|');
+   if(rest.length||![first,last].every(v=>v&&/^[ก-๎ ]{1,65}$/.test(v)&&v.trim())||!/^([0-3]\.\d{2}|4\.00)$/.test(avg))return;
+   return {Name:'ชื่อ '+first+'   นามสกุล '+last+'   กำลังศึกษาอยู่ชั้น ปวช.๓',
+    School:'ชื่อสถานศึกษา วิทยาลัยเทคนิคพระนครศรีอยุธยา อำเภอ พระนครศรีอยุธยา จังหวัด พระนครศรีอยุธยา',
+    extra:'แผนกวิชา เมคคาทรอนิกส์และหุ่นยนต์   ผลการเรียนเฉลี่ยสะสม '+thai(avg),avg:thai(avg)}
+  }catch{}
+ }
+ const active=decode(link?.[1]||'');
+ if(!active)return decode(raw);
+ try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+ try{localStorage.setItem(profileKey,link[1])}catch{alert('ล็อกข้อมูลได้เฉพาะครั้งนี้ โปรดเปิดลิงก์ส่วนตัวอีกครั้งเมื่อกลับมาใช้งาน')}
+ return active
+}
+let profile=readProfile();
+function headerB(){
+ return [data.Name||'ชื่อ ……………………… นามสกุล ……………………… กำลังศึกษาอยู่ชั้น ……………',...(profile?[profile.extra]:[]),data.School||'ชื่อสถานศึกษา ……………………… อำเภอ ……………………… จังหวัด ………………………']
+}
+function checkOwner(line){
+ const original=person(line||'');
+ return !profile||!original||original===person(profile.Name)||confirm('พบชื่อ '+original+' กรุณายืนยันว่าเกรดและผลงานเป็นของ '+person(profile.Name)+' ก่อนเปลี่ยนหัวรายงาน')
+}
+function fixStudent(){
+ if(!profile)return;
+ const prev=person(data.Name);
+ if(prev&&prev!==person(profile.Name)){
+  const rename=s=>s.replaceAll(prev,'{ชื่อ}');
+  data.Intro=rename(data.Intro||'');
+  for(const k of Object.keys(data.leads||{}))if(typeof data.leads[k]==='string')data.leads[k]=rename(data.leads[k])
+ }
+ data.Name=profile.Name;data.School=profile.School;
+ data.grades=(data.grades||'').replace(/((?:เกรดเฉลี่ยสะสม|ผลการเรียนเฉลี่ยสะสม|GPAX) *[:=]? *)(?:[.…]+|[0-9๐-๙](?:\.[0-9๐-๙]+)?)/gi,(_,label)=>label+profile.avg)
+}
+on('UnlockProfile',()=>{
+ if(!confirm('ยกเลิกการล็อกในเบราว์เซอร์นี้ทุกเล่ม? ข้อมูลที่บันทึกไว้ในแต่ละเล่มจะยังอยู่'))return;
+ try{localStorage.removeItem(profileKey)}catch{}
+ profile=null;refresh()
+});
 const focusB={
  '1.1.1':/ทักษะ|แข่งขัน|ศึกษา|เรียนรู้|ประกวด/,
  '1.1.2':/วิเคราะห์|คิด|แก้ปัญหา|ออกแบบ|แก้ไข/,
@@ -1646,7 +1690,7 @@ function separateGrades(){
 }
 function setLead(k,v){let name=person(data.Name);(data.leads??={})[k]=name?v.replace(name,'{ชื่อ}'):v}
 function fillTemplate(){f('Template').value=opening(f('Topic').value)}
-function gradesChanged(){saveB();clearTimeout(scheduled);repage(false);view=0;preview()}
+function gradesChanged(){fixStudent();if(profile&&f('Grades').value!==data.grades)f('Grades').value=data.grades;saveB();clearTimeout(scheduled);repage(false);view=0;preview()}
 on('SeeGrades',gradesChanged);
 on('BlankGrades',()=>{if(!confirm('แทนที่ผลการเรียนด้วยช่องว่างสำหรับกรอกใหม่?'))return;remember();data.grades=f('Grades').value=gradeBlank();gradesChanged()});
 f('GradeBox').ontoggle=()=>{if(f('GradeBox').open)gradesChanged()};
@@ -1738,6 +1782,7 @@ function recalcLead(){
  f('Lead').disabled=f('LeadReset').disabled=!row()?.key;f('Lead').value=row()?opening(row().key):'';
  f('Intro').placeholder=firstIntro()||'สร้างข้อความนำจากชื่อผู้เรียนอัตโนมัติ';
  f('Who').textContent=person(data.Name)?'ผู้เรียน · '+person(data.Name):'ไม่พบชื่อผู้เรียน กรุณากรอกชื่อและนามสกุลเพื่อสร้างข้อความนำ';
+ if(profile)f('Who').textContent+=' · ล็อกหัวรายงานในเครื่องนี้ · ปวช.๓ '+profile.extra;
  f('Who').style.color=person(data.Name)?'#35614e':'#a54b11'
 }
 
@@ -1745,6 +1790,9 @@ function saveB(){try{localStorage.setItem(storeKey,JSON.stringify(data));f('Save
 function remember(){historyB.push([JSON.stringify(data),sel]);if(historyB.length>18)historyB.shift();f('Undo').disabled=false}
 function labels(){f('List').replaceChildren(...data.rows.map((r,i)=>new Option(thai(i+1)+' · '+(r.key?thai(r.key):'ตรวจหัวข้อ')+' · '+(r.no?'เลข '+thai(r.no)+' · ':'')+r.text.slice(0,38),i)));f('List').selectedIndex=sel}
 function refresh(){
+ fixStudent();
+ f('Name').readOnly=f('School').readOnly=f('Identity').disabled=!!profile;
+ f('UnlockProfile').hidden=!profile;
  sel=Math.max(0,Math.min(sel,data.rows.length-1));labels();recalcLead();fillTemplate();f('Grades').value=data.grades||'';for(let k of meta)f(k).value=data[k];
  f('Fields').hidden=!row();f('List').hidden=!row();f('Undo').disabled=!historyB.length;
  if(row()){f('Key').value=row().key;f('No').value=row().no;f('Text').value=row().text;f('Break').checked=row().br;f('Up').disabled=!sel;f('Down').disabled=sel===data.rows.length-1}
@@ -1757,6 +1805,7 @@ function update(){
  saveB();clearTimeout(scheduled);scheduled=setTimeout(()=>repage(true),110)}
 function loadRows(rows,info){
  if(!rows.length)return alert('ไม่พบคำบรรยายใต้รูปหรือหลักฐานในไฟล์นี้');
+ if(!checkOwner(info?.Name))return;
  if(data.rows.length&&!confirm('แทนที่รายการรายงานเดิมด้วย '+rows.length+' รายการ? ย้อนกลับได้ก่อนปิดหน้ารายงาน'))return;
  remember();
  let oldName=person(data.Name);
@@ -1773,6 +1822,7 @@ function fromPages(arr,local,num=1){
 click('goformB',()=>{
  storeKey='lukwa.formB.v1.'+current;historyB=[];sel=view=0;
  try{data=JSON.parse(localStorage.getItem(storeKey))||freshB()}catch{data=freshB()}
+ if(!checkOwner(data.Name))return;
  if(data.grades===undefined)separateGrades();f('Topic').replaceChildren(...keys.map(k=>new Option(topic(k),k)));f('Key').replaceChildren(new Option('เลือกหัวข้อ',''),...keys.map(k=>new Option(topic(k),k)));
  $('formB').showModal();refresh();gradesChanged()
 });
@@ -1875,8 +1925,9 @@ function originalLines(s,w,props){
  let raw=thai(s).slice(offset,end);offset=end;return {text,raw,...props,bullet:props.kind==='entry'&&!j}})
 }
 function repage(follow){
+ fixStudent();
  let info=titles.flatMap((t,i)=>wrap(t,i<3?375:455,true).map(text=>({text,top:true,size:i<3?40:32,b:true,align:'center'})));
- for(let s of [data.Name||'ชื่อ ……………………… นามสกุล ……………………… กำลังศึกษาอยู่ชั้น ……………',data.School||'ชื่อสถานศึกษา ……………………… อำเภอ ……………………… จังหวัด ………………………'])info.push(...wrap(s,450).map(text=>({text,top:true,align:"center"})));
+ for(let s of headerB())info.push(...wrap(s,450).map(text=>({text,top:true,align:"center"})));
  layout=[];let pg;
  function next(){let top=layout.length?[]:info;pg={top,blocks:[],room:Math.max(1,34-top.length-(top.length?1:0)),start:34-top.length-(top.length?1:0)};layout.push(pg)}
  next();buildGrades(pg);if(data.rows.length||data.Sign.trim())next();
@@ -2001,7 +2052,7 @@ function reportWord(){
  if(i)body+=p({},true,20);
  if(!i){
  for(let [j,text] of titles.entries())body+=p({text,top:true,size:j<3?40:32,b:true,align:'center'},false,j<3?460:380);
- for(let text of [data.Name,data.School||'ชื่อสถานศึกษา ……………………… อำเภอ ……………………… จังหวัด ………………………'])body+=p({text:thai(text),top:true,align:'center'})
+ for(let text of headerB())body+=p({text:thai(text),top:true,align:'center'})
  }
  if(pg.blocks.length){
  let [a,b]=heads.map(text=>p({text,b:true,align:'center'})),rows=[{a,b,h:Math.max(...heads.map(t=>wrap(t,210,true).length))*380+60}],lastKey=null;
