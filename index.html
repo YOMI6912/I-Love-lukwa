@@ -1715,7 +1715,7 @@ function buildGrades(pg){
  for(let line of (data.grades.trim()||gradeBlank()).split(/\n/).map(v=>v.trim()).filter(Boolean)){
  let s=line.replace(/^[-•]\s*/,''),ref=s.match(/\(\s*เอกสารหมายเลข\s*[^)]+\)\s*$/);
  if(ref)s=s.slice(0,ref.index).trim();
- if(s)wrap(s,175).forEach((text,j)=>right.push({text,indent:36,bullet:!j,grade:true,full:j?undefined:thai(s),skip:j>0}));
+ if(s)wrap(s,179,false,true).forEach((text,j,lines)=>right.push({text,indent:36,bullet:!j,grade:true,justify:j+1<lines.length,full:j?undefined:thai(s),skip:j>0}));
  if(ref)wrap(ref[0],175,true).forEach((text,j)=>right.push({text,indent:36,grade:true,kind:'ref',b:true,full:j?undefined:thai(ref[0]),skip:j>0}));
  }
  let height=Math.max(left.length,right.length);
@@ -2015,9 +2015,9 @@ function font(bold=false){
  return (bold?'bold ':'')+'16px "Noto Sans Thai","Leelawadee UI",sans-serif'
 }
 let normal=font(),strong=font(true);
-function wrap(s,max=205,bold=false){
+function wrap(s,max=205,bold=false,fit=false){
  measure.font=bold?strong:normal;
- let result=[],wide=s=>measure.measureText(s).width>max*(bold&&max===214?1:.96);
+ let result=[],wide=s=>measure.measureText(s).width>max*(fit||bold&&max===214?1:.96);
  for(let para of thai(s).split(/\r?\n/)){
  let line='';
  for(let {segment:w} of segment.segment(para.replace(/\s+/g,' ').trim())){
@@ -2029,10 +2029,11 @@ function wrap(s,max=205,bold=false){
  }return result
 }
 function originalLines(s,w,props){
- let lines=wrap(s,w,props.b),offset=0;
+ const prose=props.kind==='lead'||props.kind==='entry';
+ let lines=wrap(s,prose?215-(props.indent||0):w,props.b,prose),offset=0;
  return lines.map((text,j)=>{let end=lines[j+1]?thai(s).indexOf(lines[j+1],offset+text.length):s.length;
  if(end<0)end=offset+text.length;
- let raw=thai(s).slice(offset,end);offset=end;return {text,raw,...props,bullet:props.kind==='entry'&&!j}})
+ let raw=thai(s).slice(offset,end);offset=end;return {text,raw,...props,justify:prose&&j+1<lines.length,bullet:props.kind==='entry'&&!j}})
 }
 function repage(follow){
  auditB();
@@ -2125,6 +2126,31 @@ function repage(follow){
  f('Lock').disabled=f('Pdf').disabled=f('Word').disabled=!!(over||bad||!data.rows.length);
  preview()
 }
+// Expand inter-word gaps only. Keep combining marks and punctuation with their word.
+function drawJustified(g,text,x,y,width){
+ const chunks=[];
+ let prefix='';
+ for(const {segment:part,isWordLike} of segment.segment(text)){
+ if(!isWordLike){
+ if(/^[“‘(\[]$/u.test(part)||!chunks.length||prefix)prefix+=part;
+ else chunks[chunks.length-1]+=part;
+ }else{chunks.push(prefix+part);prefix=''}
+ }
+ if(chunks.length<2)return false;
+ chunks[chunks.length-1]+=prefix;
+ const widths=chunks.map(t=>g.measureText(t).width);
+ const extra=width-widths.reduce((a,b)=>a+b,0);
+ if(extra<=0)return false;
+ const gaps=chunks.slice(0,-1).map(t=>/\s$/u.test(t)?1.5:1);
+ const unit=extra/gaps.reduce((a,b)=>a+b,0);
+ if(unit>9)return false;
+ let dx=x;
+ for(let i=0;i<chunks.length;i++){
+ g.fillText(chunks[i],dx,y);
+ dx+=widths[i]+(gaps[i]||0)*unit
+ }
+ return true
+}
 function draw(c,idx,scale){
  c.width=Math.round(595.28*scale);c.height=Math.round(841.89*scale);let g=c.getContext('2d');g.scale(scale,scale);g.fillStyle='white';g.fillRect(0,0,596,842);g.fillStyle='#111';g.lineWidth=1.1;g.textBaseline='middle';
  let pg=layout[idx],y=43;
@@ -2136,6 +2162,7 @@ function draw(c,idx,scale){
  runs.forEach((v,i)=>{g.font=i%2?strong:normal;g.fillText(v,dx,top+9);dx+=widths[i]});return
  }
  if(line.bullet)g.fillText("-",x+18,top+9.5);x+=line.indent||0;w-=line.indent||0;
+ if(line.justify&&drawJustified(g,line.text,x,top+9.5,w))return;
  if(line.kind==='ref'){
  const length=Math.min(w,g.measureText(line.text).width);
  g.fillText(line.text,x,top+9.5,w);
@@ -2186,7 +2213,7 @@ function reportWord(){
  if(l.indent)prop+='<w:ind w:left="'+Math.round(l.indent*20)+'" '+(l.bullet?'w:hanging="'+(360)+'"':'')+'/>';
  if(l.indent&&!l.bullet&&!l.grade&&!l.kind)prop=prop.replace('w:left="','w:firstLine="');
  const tag=l.kind==='lead'?'LukwaIntro'+(l.paraStart?'P':'C')+(++mark):'';
- let paragraph='<w:p><w:pPr>'+(br?'<w:pageBreakBefore/>':'')+'<w:widowControl w:val="0"/>'+prop+'<w:jc w:val="'+(l.align||(['entry','lead'].includes(l.kind)?'thaiDistribute':'left'))+'"/></w:pPr>'+(tag?'<w:bookmarkStart w:id="'+mark+'" w:name="'+tag+'"/>':'')+'<w:r><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'" w:eastAsia="'+font+'"/>'+(l.b?'<w:b/><w:bCs/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+(l.kind==='ref'?'<w:u w:val="single"/>':'')+'<w:cs/></w:rPr>'+(l.bullet?'<w:t>-</w:t><w:tab/>':'')+'<w:t xml:space="preserve">'+esc(l.text||'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</w:t></w:r>'+(tag?'<w:bookmarkEnd w:id="'+mark+'"/>':'')+'</w:p>';
+ let paragraph='<w:p><w:pPr>'+(br?'<w:pageBreakBefore/>':'')+'<w:widowControl w:val="0"/>'+prop+'<w:jc w:val="'+(l.align||((l.grade&&l.kind!=='ref'||['entry','lead'].includes(l.kind))?'thaiDistribute':'left'))+'"/></w:pPr>'+(tag?'<w:bookmarkStart w:id="'+mark+'" w:name="'+tag+'"/>':'')+'<w:r><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'" w:eastAsia="'+font+'"/>'+(l.b?'<w:b/><w:bCs/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+(l.kind==='ref'?'<w:u w:val="single"/>':'')+'<w:cs/><w:lang w:val="th-TH" w:bidi="th-TH"/></w:rPr>'+(l.bullet?'<w:t>-</w:t><w:tab/>':'')+'<w:t xml:space="preserve">'+esc(l.text||'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</w:t></w:r>'+(tag?'<w:bookmarkEnd w:id="'+mark+'"/>':'')+'</w:p>';
  if(l.identity)paragraph=paragraph.replace(/<w:r>(<w:rPr>.*?<\/w:rPr>)<w:t xml:space="preserve">(.*?)<\/w:t><\/w:r>/,(_,style,value)=>value.split(/(ชื่อสถานศึกษา|นามสกุล|กำลังศึกษาอยู่ชั้น|ชื่อ(?=\s)|อำเภอ|จังหวัด|แผนกวิชา|ผลการเรียนเฉลี่ยสะสม)/).map((v,i)=>v?'<w:r>'+(i%2?style.replace('<w:sz ','<w:b/><w:bCs/><w:sz '):style)+'<w:t xml:space="preserve">'+v+'</w:t></w:r>':'').join(''));
  return paragraph
  }
