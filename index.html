@@ -2055,9 +2055,11 @@ function repage(follow){
  leftText(pack.topics[r.key].group,193,10,true)}
  leftText(topic(r.key),181,30)
  }
- if(!first&&(pg.room<Math.max(3,left.length)||right.length>pg.room&&(right[0].kind!=='lead'||pg.room<5))){next();continue}
+ const gap=!first&&left.length>0?1:0;
+ const available=pg.room-gap;
+ if(!first&&(available<Math.max(3,left.length)||right.length>available&&(right[0].kind!=='lead'||available<5))){next();continue}
  shown.add(r.key);if(r.key)groupsShown.add(pack.topics[r.key].group);
- let count=Math.min(right.length,pg.room);
+ let count=Math.min(right.length,available);
  if(count<right.length&&right[count].kind!=='lead'){
  const start=right.findIndex(l=>l.kind==='entry');
  if(start>0&&start<count&&right.length-start<=36)count=start;
@@ -2078,6 +2080,11 @@ function repage(follow){
  l.full=full;for(let z=j+1;z<end;z++)part[z].skip=true
  }
  j=end
+ }
+ if(gap){
+ left.unshift({text:'',kind:'gap'});
+ part.unshift({text:'',kind:'gap'});
+ height++;
  }
  pg.blocks.push({i,left,right:part,height});pg.room-=height;
  if(right.length){next();cont=true}
