@@ -51,7 +51,7 @@
 <select id="fbTopic" aria-label="เลือกข้อความนำ"></select>
 <textarea id="fbTemplate" rows="7" aria-label="แก้ไขข้อความนำ"></textarea>
 <small id="fbAutoInfo"></small><div class="row"><button id="fbDefault">เรียบเรียงหัวข้อนี้ใหม่</button><button id="fbAutoAll">ใช้อัตโนมัติทุกหัวข้อ</button></div></details>
-<div class="row"><button id="fbPin">ล็อกจุดเริ่มแต่ละหน้า</button><button id="fbFlow">จัดหน้าใหม่</button></div><small>ล็อกให้รายการแรกของแต่ละหน้าเริ่มหน้าใหม่เสมอ หากเพิ่มข้อความจนเต็ม เว็บจะแทรกหน้าให้</small><div class="row"><button id="fbAdd">＋ เพิ่มผลงาน</button><button id="fbUndo">↶ ย้อนกลับ</button><button id="fbSort">เรียงตามหัวข้อ</button></div>
+<div class="row"><button id="fbPin">ล็อกจุดเริ่มแต่ละหน้า</button><button id="fbFlow">จัดหน้าใหม่</button></div><small>แต่ละหัวข้อย่อยเริ่มหน้าใหม่ หากพื้นที่ไม่พอ ระบบจะย้ายผลงานพร้อมเลขเอกสารไปหน้าถัดไป</small><div class="row"><button id="fbAdd">＋ เพิ่มผลงาน</button><button id="fbUndo">↶ ย้อนกลับ</button><button id="fbSort">เรียงตามหัวข้อ</button></div>
 <select id="fbList" aria-label="เลือกรายการ"></select>
 <div id="fbFields"><label>หัวข้อฝั่งซ้าย<select id="fbKey"></select></label>
 <label>ข้อความนำฝั่งขวา · เก็บครบทุกย่อหน้าที่นำเข้า<textarea rows="5" id="fbLead" placeholder="เพิ่มคำบรรยายผลงานด้านล่างเพื่อสร้างข้อความนำ"></textarea></label><small id="fbLeadInfo"></small><button id="fbLeadReset">เรียบเรียงใหม่จากคำบรรยาย</button><label>เลขเอกสาร เช่น ๑ หรือ ๑–๓<input id="fbNo"></label>
@@ -2032,7 +2032,7 @@ function repage(follow){
  let bad=0,missing=0;const introduced=new Set(),shown=new Set(['1.1.1']),groupsShown=new Set([pack.topics['1.1.1'].group]);
  for(let [i,r] of data.rows.entries()){
  if(!r.key||!r.text.trim())bad++;if(!r.no.trim())missing++;
- if(r.br&&pg.blocks.length)next();
+ if(pg.blocks.length&&(r.br||data.rows[i-1]?.key!==r.key))next();
  let intro=introduced.has(r.key)?'':opening(r.key);introduced.add(r.key);
  let leadOnly=intro&&data.leads?.[r.key]!=null&&r.sameLead===r.text&&intro.replace(/\s/g,'')===r.text.replace(/\s/g,'');
  let right=intro?intro.split(/\r?\n/).flatMap((v,para)=>originalLines(v,211,{kind:'lead',para}).map((l,j)=>({...l,paraStart:j===0}))):[];
@@ -2055,17 +2055,27 @@ function repage(follow){
  leftText(pack.topics[r.key].group,193,10,true)}
  leftText(topic(r.key),181,30)
  }
- const gap=!first&&left.length>0?1:0;
- const available=pg.room-gap;
- if(!first&&(available<Math.max(3,left.length)||right.length>available&&(right[0].kind!=='lead'||available<5))){next();continue}
+ // Reserve the entire evidence item including its reference before placing it.
+ if(!first&&Math.max(right.length,left.length)>pg.room){next();continue}
  shown.add(r.key);if(r.key)groupsShown.add(pack.topics[r.key].group);
- let count=Math.min(right.length,available);
- if(count<right.length&&right[count].kind!=='lead'){
- const start=right.findIndex(l=>l.kind==='entry');
- if(start>0&&start<count&&right.length-start<=36)count=start;
- else if(right[count].kind==='ref'&&count>2)count--;
+ let count=Math.min(right.length,pg.room);
+ if(count<right.length){
+ const evidence=right.findIndex(l=>l.kind==='entry');
+ const ref=right.findIndex(l=>l.kind==='ref');
+ if(evidence>0&&evidence<count)count=evidence;
+ else if(right[count].kind==='lead'){
+ const start=right.findIndex(l=>l.kind==='lead'&&l.para===right[count].para);
+ if(start>0)count=start;
+ else if(right[count+1]?.kind!=='lead'||right[count+1]?.para!==right[count].para)count--;
+ }else if(ref>0&&ref<=count){
+ // A single item longer than a page keeps its last lines with its number.
+ count=Math.max(1,ref-2)
+ }else if(right[count-1]?.kind==='entry'){
+ const start=right.findLastIndex((l,j)=>j<count&&l.bullet);
+ if(start>0)count=start;
+ else if(right[count+1]?.kind!=='entry')count--;
  }
- if(count>2&&count<right.length&&right[count-1].kind==='entry'&&right[count-1].bullet&&right[count].kind==='entry')count--;
+ }
  let part=right.splice(0,count),height=Math.max(left.length,part.length);
  for(let j=0;j<part.length;){
  let l=part[j],end=j+1;
@@ -2080,11 +2090,6 @@ function repage(follow){
  l.full=full;for(let z=j+1;z<end;z++)part[z].skip=true
  }
  j=end
- }
- if(gap){
- left.unshift({text:'',kind:'gap'});
- part.unshift({text:'',kind:'gap'});
- height++;
  }
  pg.blocks.push({i,left,right:part,height});pg.room-=height;
  if(right.length){next();cont=true}
