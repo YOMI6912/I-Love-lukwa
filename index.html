@@ -44,7 +44,7 @@
 <label>รายชื่อผู้ลงนาม บรรทัดละคน เริ่มจากประธาน<textarea rows="4" id="fbSign"></textarea></label></details>
 <details id="fbGradeBox"><summary>หน้า ๑ · ผลการเรียนและเกรดเฉลี่ย</summary>
 <small>เว้นไว้สำหรับผลการเรียนเสมอ แก้ได้บรรทัดละหนึ่งรายการ ใส่เลขอ้างอิงท้ายบรรทัด เช่น (เอกสารหมายเลข ๑)</small>
-<textarea id="fbGrades" rows="8" aria-label="รายการผลการเรียน"></textarea>
+<button type="button" id="fbOnlyGrades">นำเข้าเฉพาะเกรด (.json)</button><input type="file" id="fbOnlyGradesFile" hidden accept=".json,application/json"><textarea id="fbGrades" rows="8" aria-label="รายการผลการเรียน"></textarea>
 <div class="row"><button id="fbSeeGrades">ดูหน้าแรก</button><button id="fbBlankGrades">ใช้แบบกรอกเกรด</button></div></details>
 <details id="fbAllLeads"><summary>ข้อความนำฝั่งขวา · ๒๐ หัวข้อ</summary>
 <small>เว็บเลือกคำบรรยายเด่นไม่เกิน ๒ รายการต่อหัวข้อและใส่ชื่อผู้เรียนให้ เมื่อแก้ข้อความนำเอง เว็บจะเก็บฉบับที่แก้ไว้จนกว่าจะเลือกใช้แบบอัตโนมัติ</small>
@@ -1738,8 +1738,21 @@ function parseReportB(raw){
  if(!keys.includes(r?.key)||!str(r.text)||!str(r.no)||!str(r.source))fail();
  return {key:r.key,text:r.text,no:r.no,source:r.source,br:false}
  });
- return {rows,info:{Name:v.Name,School:v.School,reviewedLeads:leads}}
+ return {rows,info:{Name:v.Name,School:v.School,reviewedLeads:leads,...(str(v.grades)&&v.grades.trim()?{grades:v.grades}:{})}}
 }
+on('OnlyGrades',()=>f('OnlyGradesFile').click());
+f('OnlyGradesFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+ const {info}=parseReportB(await file.text());
+ if(!info.grades)return alert('ไฟล์นี้ไม่มีข้อมูลผลการเรียน');
+ const owner=person(info.Name),currentName=person(data.Name);
+ if(!owner||currentName&&currentName!==owner)return alert('ชื่อผู้เรียนในไฟล์ไม่ตรงกับรายงาน กรุณาตรวจสอบชื่อก่อนนำเข้า');
+ if(!checkOwner(info.Name)||!confirm('ใช้ผลการเรียนของ '+owner+' แทนรายการเกรดหน้าแรก? ผลงานและข้อความนำจะคงเดิม\n\n'+info.grades))return;
+ remember();if(!currentName){data.Name=info.Name;data.School=info.School}
+ data.grades=info.grades;refresh();gradesChanged()
+ }catch(err){console.error(err);alert('กรุณาเลือกไฟล์รายงาน ข. (.json) ที่มีผลการเรียน')}
+};
 on('OpenReport',()=>f('ReportFile').click());
 f('ReportFile').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
