@@ -36,7 +36,7 @@
 <header><div><b>แบบรายงาน ข.</b> <small id="fbSave"></small></div><div class="row"><button id="fbPdf">PDF คงหน้า</button><button id="fbLock" class="primary">Word ล็อกหน้า (ภาพ)</button><button id="fbWord">Word แก้ไขได้ · คงกรอบ</button><button id="fbClose">ปิด</button></div></header>
 <div class="fbGrid"><aside>
 <div class="row"><button id="fbBook" class="primary">ดึงคำบรรยายเล่มนี้</button><button class="primary" id="fbOpenReport" type="button">เปิดรายงาน ข. (.json)</button><input type="file" hidden id="fbReportFile" accept=".json,application/json"><button id="fbImport">นำเข้า Word</button><input type="file" hidden id="fbFile" accept=".docx"></div>
-<small>นำเข้าเล่มผลงานเพื่อจัดหัวข้อและย่อคำบรรยาย หรือเลือกไฟล์ข้อความนำเพื่อแก้เฉพาะย่อหน้าเปิดของแต่ละหัวข้อ</small><button type="button" id="fbBrief">ย่อคำบรรยายยาวทั้งเล่ม</button><p role="status" id="fbAudit" style="line-height:1.55;color:#754414;background:#fff7e7;border-radius:10px;padding:10px"></p>
+<small>นำเข้าเล่มผลงานเพื่อจัดหัวข้อและย่อคำบรรยาย หรือเลือกไฟล์ข้อความนำเพื่อแก้เฉพาะย่อหน้าเปิดของแต่ละหัวข้อ</small><button type="button" id="fbBrief">ย่อเฉพาะคำบรรยายผลงาน</button><p role="status" id="fbAudit" style="line-height:1.55;color:#754414;background:#fff7e7;border-radius:10px;padding:10px"></p>
 <button id="fbIdentity">ดึงชื่อจาก Word อีกไฟล์</button><input id="fbIdFile" type="file" accept=".docx" hidden><p id="fbWho"></p><button type="button" id="fbUnlockProfile" hidden>ปลดล็อกหัวรายงาน</button><details id="fbInfo"><summary>ข้อมูลผู้เสนอและผู้ลงนาม</summary>
 <label>ชื่อ นามสกุล และชั้นเรียน<input id="fbName" placeholder="ชื่อ … นามสกุล … กำลังศึกษาอยู่ชั้น …"></label>
 <label>สถานศึกษา อำเภอ จังหวัด<input id="fbSchool" placeholder="ชื่อสถานศึกษา … อำเภอ … จังหวัด …"></label>
@@ -54,7 +54,7 @@
 <div class="row"><button id="fbPin">ล็อกจุดเริ่มแต่ละหน้า</button><button id="fbFlow">จัดหน้าใหม่</button></div><small>ล็อกให้รายการแรกของแต่ละหน้าเริ่มหน้าใหม่เสมอ หากเพิ่มข้อความจนเต็ม เว็บจะแทรกหน้าให้</small><div class="row"><button id="fbAdd">＋ เพิ่มผลงาน</button><button id="fbUndo">↶ ย้อนกลับ</button><button id="fbSort">เรียงตามหัวข้อ</button></div>
 <select id="fbList" aria-label="เลือกรายการ"></select>
 <div id="fbFields"><label>หัวข้อฝั่งซ้าย<select id="fbKey"></select></label>
-<label>ข้อความนำฝั่งขวา · ใช้ร่วมกันในหัวข้อนี้<textarea rows="5" id="fbLead" placeholder="เพิ่มคำบรรยายผลงานด้านล่างเพื่อสร้างข้อความนำ"></textarea></label><small id="fbLeadInfo"></small><button id="fbLeadReset">เรียบเรียงใหม่จากคำบรรยาย</button><label>เลขเอกสาร เช่น ๑ หรือ ๑–๓<input id="fbNo"></label>
+<label>ข้อความนำฝั่งขวา · เก็บครบทุกย่อหน้าที่นำเข้า<textarea rows="5" id="fbLead" placeholder="เพิ่มคำบรรยายผลงานด้านล่างเพื่อสร้างข้อความนำ"></textarea></label><small id="fbLeadInfo"></small><button id="fbLeadReset">เรียบเรียงใหม่จากคำบรรยาย</button><label>เลขเอกสาร เช่น ๑ หรือ ๑–๓<input id="fbNo"></label>
 <label>หลักฐานและหรือกรณีตัวอย่าง<textarea id="fbText" rows="6" placeholder="พิมพ์หรือวางคำบรรยายใต้รูป"></textarea></label>
 <details id="fbSourceBox" hidden><summary>เทียบคำบรรยายต้นฉบับ</summary><p id="fbOriginal" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><button type="button" id="fbRestoreText" hidden>คืนข้อความเต็มรายการนี้</button></details><label><input type="checkbox" id="fbBreak"> เริ่มรายการนี้ในหน้าใหม่</label>
 <div class="row"><button id="fbUp">↑ เลื่อนขึ้น</button><button id="fbDown">↓ เลื่อนลง</button><button id="fbDelete" class="danger">ลบรายการ</button></div></div>
@@ -1780,16 +1780,19 @@ on('RestoreText',()=>{
  const r=row();if(!r?.source)return;
  remember();r.text=r.source;delete r.source;refresh()
 });
+function proofLeadB(s){
+ return s.replaceAll('นวัฒกรรม','นวัตกรรม').replaceAll('กลุ ่ม','กลุ่ม').replaceAll('สิ่งเสพติf','สิ่งเสพติด').replaceAll('พาร์ทไทม์','พาร์ตไทม์').replaceAll('เอื้อเฟื้อ เผื่อแผ่','เอื้อเฟื้อเผื่อแผ่').replaceAll('องค์การนักวิชาชีพในอนาคตของประเทศไทย','องค์การนักวิชาชีพในอนาคตแห่งประเทศไทย').replaceAll('วิทยาลัยฯและ','วิทยาลัยฯ และ').replaceAll('สม่ำเสมอรวมถึง','สม่ำเสมอ รวมถึง').replaceAll('สถานศึกษาจิตอาสา','สถานศึกษา จิตอาสา').replaceAll('นักเรียนนักศึกษา','นักเรียน นักศึกษา').replaceAll('ภาษาจีนทักษะวิชาชีพ','ภาษาจีน ทักษะวิชาชีพ').replaceAll('อย่างต่อเนื่องสร้างชื่อเสียง','อย่างต่อเนื่อง สร้างชื่อเสียง').replace(/ {2,}/g,' ')
+}
 function readLeadsB(lines){
  const groups={};let k='';
  for(let raw of lines){
- const chunks=numeric(raw).replace(/(1\.[1-5]\.[1-5]|2\.[1-3])\.?\s+(?=[ก-ฮ])/g,'\n$1 ').split('\n');
+ const chunks=raw.replace(/([^\d๐-๙.])([๑1]\.[๑-๕1-5]\.[๑-๕1-5]\s+มีความสามารถในการคิด)/g,'$1\n$2').split('\n');
  for(let s of chunks){
  s=s.trim();if(!s)continue;
- const m=s.match(/^(1\.[1-5]\.[1-5]|2\.[1-3])\s/);
+ const n=numeric(s),m=n.match(/^(1\.[1-5]\.[1-5]|2\.[1-3])\.?\s/);
  if(m&&keys.includes(m[1])){k=m[1];continue}
- if(/^1\.[1-5]\s|^2\.\s/.test(s)){k='';continue}
- if(k)(groups[k]??=[]).push(s)
+ if(/^1\.[1-5]\s|^2\.\s/.test(n)){k='';continue}
+ if(k)(groups[k]??=[]).push(proofLeadB(s))
  }}
  return groups
 }
@@ -1925,7 +1928,7 @@ f('File').onchange=async e=>{
  if(!confirm('นำเข้าข้อความนำ '+Object.keys(g).length+' หัวข้อจาก Word แทนข้อความนำเดิม โดยเก็บรายการผลงานไว้?'))return;
  remember();if(who&&!person(data.Name))data.Name='ชื่อ '+who;
  data.leads??={};for(const [k,list] of Object.entries(g)){
- let s=(k==='2.3'?list.at(-1):list.join(' ')).replaceAll('กลุ ่ม','กลุ่ม').replaceAll('สิ่งเสพติf','สิ่งเสพติด').replaceAll('พาร์ทไทม์','พาร์ตไทม์').replaceAll('เอื้อเฟื้อ เผื่อแผ่','เอื้อเฟื้อเผื่อแผ่');
+ let s=list.join('\n');
  if(who)s=s.replaceAll(who,'{ชื่อ}');data.leads[k]=s
  }refresh();return
  }}
@@ -1946,13 +1949,18 @@ f('File').onchange=async e=>{
  let isGradeTable=n===0&&/ผลการเรียนภาค|เกรดเฉลี่ย|ภาคเรียนที่|GPAX/i.test(txt(cells[1]));let buf=[],started=false,normalSeen=false;
  function flush(no=''){if(!buf.length)return;rows.push({key,no,grade:isGradeTable,text:buf.join(' ').trim(),br:false});buf=[];started=true}
  for(let p of all(cells[1],'p')){
+ const tag=all(p,'bookmarkStart').map(x=>x.getAttribute('w:name')).find(x=>/^LukwaIntro[PC]/.test(x));
+ if(tag&&key){
+ flush();const raw=all(p,'t').map(x=>x.textContent).join(''),old=info.leads[key]||'';
+ info.leads[key]=old+(old&&tag.startsWith('LukwaIntroP')?'\n':'')+(name?raw.replaceAll(name,'{ชื่อ}'):raw);continue
+ }
  let s=txt(p);if(!s||/^[-•]$/.test(s))continue;
  let m=s.match(/\(\s*เอกสารหมายเลข\s*([^)]*)\)/);
  if(m)s=s.replace(m[0],'').trim();
  let bullet=all(p,'numPr').length||/^[-•–]/.test(s);
  if(!bullet&&s&&name&&s.replace(/\s+/g,' ').startsWith(name)&&!all(p,'pStyle').some(x=>x.getAttribute('w:val')==='ListParagraph')){
  flush();if((started||normalSeen)&&idx+1<options.length)key=options[++idx];normalSeen=true;
- if(!m){info.leads[key]=substitute(s);continue}
+ if(!m){info.leads[key]=[info.leads[key],substitute(s)].filter(Boolean).join('\n');continue}
  }
  if(m&&!s&&!buf.length&&info.leads[key]){buf.push(info.leads[key].replaceAll('{ชื่อ}',name));delete info.leads[key]}
  if(bullet)flush();if(s)buf.push(s.replace(/^[-•–]\s*/,''));if(m)flush(m[1].trim())
@@ -2025,7 +2033,7 @@ function repage(follow){
  if(r.br&&pg.blocks.length)next();
  let intro=introduced.has(r.key)?'':opening(r.key);introduced.add(r.key);
  let leadOnly=intro&&data.leads?.[r.key]!=null&&r.sameLead===r.text&&intro.replace(/\s/g,'')===r.text.replace(/\s/g,'');
- let right=intro?originalLines(intro,211,{kind:'lead'}):[];
+ let right=intro?intro.split(/\r?\n/).flatMap((v,para)=>originalLines(v,211,{kind:'lead',para}).map((l,j)=>({...l,paraStart:j===0}))):[];
  if(intro&&!leadOnly)right.push({text:'',kind:'gap'});
  if(!leadOnly)for(let s of r.text.trim().replace(/^[-•–]\s*/,'').split(/\n+/).filter(Boolean)){
  right.push(...originalLines(s,175,{indent:36,kind:'entry'}))
@@ -2052,11 +2060,11 @@ function repage(follow){
  let part=right.splice(0,count),height=Math.max(left.length,part.length);
  for(let j=0;j<part.length;){
  let l=part[j],end=j+1;
- while(end<part.length&&part[end].kind===l.kind&&!part[end].bullet)end++;
+ while(end<part.length&&part[end].kind===l.kind&&part[end].para===l.para&&!part[end].bullet)end++;
  if(l.kind!=='gap'){
  let full=part.slice(j,end).map(x=>x.raw??x.text).join('');
  if(!cont&&!right.length){
- if(l.kind==='lead')full=thai(intro);
+ 
  if(l.kind==='ref')full=thai('(เอกสารหมายเลข '+r.no.trim()+')');
  if(l.kind==='entry'&&!r.text.includes('\n'))full=thai(r.text.trim().replace(/^[-•–]\s*/,''))
  }
@@ -2130,7 +2138,8 @@ function reportWord(){
  let font=l.top?'TH SarabunPSK':'TH SarabunIT๙',sz=l.size||32;
  let prop=(l.bullet?'<w:tabs><w:tab w:val="left" w:pos="'+(l.grade?400:720)+'"/></w:tabs>':'')+'<w:snapToGrid w:val="0"/><w:spacing w:before="0" w:after="0" w:line="'+h+'" w:lineRule="exact"/>';
  if(l.indent)prop+='<w:ind w:left="'+Math.round(l.indent*20)+'" '+(l.bullet?'w:hanging="'+(l.grade?300:360)+'"':'')+'/>';
- return '<w:p><w:pPr>'+(br?'<w:pageBreakBefore/>':'')+'<w:widowControl w:val="0"/>'+prop+'<w:jc w:val="'+(l.align||(['entry','lead'].includes(l.kind)?'thaiDistribute':'left'))+'"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'" w:eastAsia="'+font+'"/>'+(l.b?'<w:b/><w:bCs/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/><w:cs/></w:rPr>'+(l.bullet?'<w:t>-</w:t><w:tab/>':'')+'<w:t xml:space="preserve">'+esc(l.text||'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</w:t></w:r></w:p>'
+ const tag=l.kind==='lead'?'LukwaIntro'+(l.paraStart?'P':'C')+(++mark):'';
+ return '<w:p><w:pPr>'+(br?'<w:pageBreakBefore/>':'')+'<w:widowControl w:val="0"/>'+prop+'<w:jc w:val="'+(l.align||(['entry','lead'].includes(l.kind)?'thaiDistribute':'left'))+'"/></w:pPr>'+(tag?'<w:bookmarkStart w:id="'+mark+'" w:name="'+tag+'"/>':'')+'<w:r><w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:cs="'+font+'" w:eastAsia="'+font+'"/>'+(l.b?'<w:b/><w:bCs/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/><w:cs/></w:rPr>'+(l.bullet?'<w:t>-</w:t><w:tab/>':'')+'<w:t xml:space="preserve">'+esc(l.text||'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</w:t></w:r>'+(tag?'<w:bookmarkEnd w:id="'+mark+'"/>':'')+'</w:p>'
  }
  function table(rows,grid){
  let borders=['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="'+(grid&&k!=='insideH'?'single':'nil')+'" w:sz="4" w:color="000000"/>').join('');
